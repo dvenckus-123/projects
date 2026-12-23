@@ -152,6 +152,7 @@ Attach adapter 1 of pfSense and Kali to `NAT Network` > External_WAN.
 
 The rest of pfSense is configured through the web GUI, which needs a browser inside Secure_LAN. The Windows 11 endpoint is the natural next step.
 
+<br> 
 
 ## 3. Windows 11 Workstation
 
@@ -160,7 +161,7 @@ The rest of pfSense is configured through the web GUI, which needs a browser ins
 
 | Setting | Value |
 | :--- | :--- |
-| Name | `Windows-11` |
+| Name | Windows-11 |
 | OS / Version | Microsoft Windows / Windows 11 (64-bit) |
 | Edition | Windows 11 Home (Upgrade to Pro later for domain join) |
 | RAM | 4096 MB |
@@ -168,7 +169,7 @@ The rest of pfSense is configured through the web GUI, which needs a browser ins
 | Disk | 50 GB |
 
 
-I used VirtualBox's unattended install to skip the setup screens (username `administrator`).
+I used VirtualBox's unattended install to skip the setup screens.
 
 <!-- Removed as noise (VM wizard screenshots, restore if wanted):
 <img width="1404" height="619" alt="image" src="https://github.com/user-attachments/assets/a974ecef-1f18-4e27-9835-840bfea77b9d" />
@@ -178,12 +179,12 @@ I used VirtualBox's unattended install to skip the setup screens (username `admi
 -->
 
 **After install**
-- Shut down, attach adapter 1 to Internal Network Secure_LAN, and remove the installer ISO from `Controller: SATA`.
+- Shut down, attach adapter 1 to Internal Network Secure_LAN, and remove the installer ISO from Controller: SATA.
 - Set a static IP under `Settings > Network & Internet > Ethernet > IP assignment`:
   - IP `192.168.10.20`, mask `255.255.255.0`, gateway `192.168.10.1`
   - DNS `192.168.10.1` (pfSense, because there is no DC yet. This changes to the DC's IP before the domain join.)
 
----
+<br> 
 
 ## 4. pfSense Web GUI and Suricata
 
