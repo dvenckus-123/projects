@@ -40,7 +40,7 @@ Based on Oracle's [networking modes documentation](https://docs.oracle.com/en/vi
 
 | Virtual Machine | Adapter 1 | Adapter 2 |
 | :--- | :--- | :--- |
-| **pfSense** | NAT Network (External_WAN) | Internal Network (`Secure_LAN`) |
+| **pfSense** | NAT Network (External_WAN) | Internal Network (Secure_LAN) |
 | **Kali Linux** | NAT Network (External_WAN) | Disabled |
 | **Windows Server** | Internal Network (Secure_LAN) | Disabled |
 | **Windows 11** | Internal Network (Secure_LAN) | Disabled |
@@ -66,11 +66,10 @@ Two private RFC 1918 subnets:
 | Device / Interface | IP Address | Gateway | DNS |
 | :--- | :--- | :--- | :--- |
 | pfSense LAN | `192.168.10.1` | n/a (it is the gateway) | pfSense DNS Resolver (own lookups only) |
-| Windows Server (Domain Controller) | `192.168.10.10` | `192.168.10.1` | `192.168.10.10` |
+| Windows Server (Domain Controller) | `192.168.10.10` | `192.168.10.1` | `127.0.0.1` |
 | Windows 11 | `192.168.10.20` | `192.168.10.1` | `192.168.10.10` |
-| Wazuh SIEM | `192.168.10.30` | `192.168.10.1` | `192.168.10.10` ⚠️ |
+| Wazuh SIEM | `192.168.10.30` | `192.168.10.1` | `192.168.10.10` |
 
-> ⚠️ Later in this log the Wazuh VM's network file sets `DNS=192.168.10.1` (pfSense), not the DC. Either update the table to match, or change the Wazuh config to point at the DC. Same question for Windows 11: the table shows its final DNS (the DC), but it starts on pfSense until the domain join.
 
 **Design decisions**
 - **Static IPs, no DHCP:** firewalls and servers should never change address, so the DC doesn't hand out leases.
