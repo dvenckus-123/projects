@@ -469,7 +469,7 @@ This builds on the FIM and VirusTotal setup from sections 8 and 9, and follows W
 
 ### Windows endpoint: build the removal program
 
-Wazuh's removal script is written in Python, but a Windows agent can't run a `.py` file directly. So I convert it into an `.exe` with PyInstaller. I didn't modify Wazuh's script.
+Wazuh's removal script is written in Python, but a Windows agent can't run a `.py` file directly. So we convert it into an `.exe` with PyInstaller.
 
 1. Install Python from the [official site](https://www.python.org/downloads/windows/). Tick **Add Python to PATH** and **Install launcher for all users**.
 2. In an administrator PowerShell, install PyInstaller:
@@ -638,13 +638,6 @@ if __name__ == "__main__":
 ```
 
 </details>
-
-**What the script does, in plain terms**
-- Reads the alert Wazuh passes in and checks the command is `add`.
-- Asks Wazuh for permission to continue, so the same action isn't run twice.
-- Pulls the file path out of the VirusTotal alert (`data.virustotal.source.file`).
-- Runs safety checks before deleting: it refuses symbolic links, NTFS alternate data streams, and anything that isn't a regular file, so it can't be tricked into deleting something else.
-- Deletes the file and writes the result (`Successfully removed threat` or `Error removing threat`) to the active response log.
 
 **Build and install it**
 
