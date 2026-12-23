@@ -37,11 +37,12 @@ To effectively monitor and analyse security events, the detection lab uses a cen
 
 | Component | Role | Version |
 | --- | --- | --- |
-| pfSense | Perimeter firewall (Layer 3/4) | 2.7.x |
-| Suricata | IDS/IPS (Layer 3–7) | 7.x |
-| Wazuh | SIEM | 4.x |
-| Windows Server 2022 | Domain controller | — |
-| Windows 11 Pro | Endpoint | — |
+| Oracle VirtualBox | Virtualisation | 7.2.22 |
+| pfSense | Perimeter firewall (Layer 3/4) | 2.9.0 |
+| Suricata | IDS (Layer 3–7) | 7.0.10 |
+| Wazuh | SIEM | 4.14.10 |
+| Windows Server 2022 | Domain controller | 21H2 |
+| Windows 11 Pro | Endpoint | 26H2 |
 | Kali Linux | Attacker | 2024.x |
 
 
