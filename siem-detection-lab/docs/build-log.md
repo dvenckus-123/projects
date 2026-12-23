@@ -52,7 +52,7 @@ Two private RFC 1918 subnets:
 
 - **External_WAN:** `172.16.10.0/24`
 - **Secure_LAN:** `192.168.10.0/24`
-
+      
 
 **External_WAN: 172.16.10.0/24**
 
