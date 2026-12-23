@@ -257,7 +257,8 @@ Agent files live in `C:\Program Files (x86)\ossec-agent`.
 
 <img width="1778" height="484" alt="image" src="https://github.com/user-attachments/assets/b7789023-af44-4593-b10e-6619f698338b" />
 
-<br> 
+<br>
+
 
 ## 7. pfSense Suricata Alerts into Wazuh
 
@@ -391,9 +392,8 @@ Suricata flags the suspicious `BlackSun` user agent. Then follow the alert throu
 
 The alert is visible at every layer: Suricata, the pfSense system log, and Wazuh.
 
----
+<br>
 
----
 
 ## 8. File Integrity Monitoring (FIM)
 
@@ -405,18 +405,19 @@ On the Windows 11 agent, edit `ossec.conf` and add this inside the `<syscheck>` 
 <directories check_all="yes" realtime="yes" report_changes="yes">C:\Users\Public\Downloads</directories>
 ```
 
-- `realtime`: watches continuously instead of waiting for a scheduled scan.
-- `report_changes`: records *what* changed inside a file, not just that it changed.
+- **realtime**: watches continuously instead of waiting for a scheduled scan.
+- **report_changes**: records what changed inside a file, not just that it changed.
 
 Restart the agent, then create, edit and delete a text file in that folder. Under `File Integrity Monitoring > Events`, confirm the creation, modification and deletion events appear.
 
 <img width="1772" height="382" alt="image" src="https://github.com/user-attachments/assets/e5e3addf-9040-4754-a80e-bfa58504a1f4" />
 
----
+<br>
+
 
 ## 9. VirusTotal Integration
 
-[VirusTotal](https://www.virustotal.com) (owned by Google) checks files, URLs, domains and IPs against 70+ antivirus engines and scanners. Integrating it with Wazuh enriches FIM alerts with reputation data automatically, which speeds up triage. Official [documentation](https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/virus-total-integration.html)
+[VirusTotal](https://www.virustotal.com) (owned by Google) checks files, URLs, domains and IPs against 70+ antivirus engines and scanners. Integrating it with Wazuh enriches FIM alerts with reputation data automatically, which speeds up triage. Official [documentation](https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/virus-total-integration.html).
 
 > Anything uploaded to VirusTotal is public. Don't submit sensitive files.
 
