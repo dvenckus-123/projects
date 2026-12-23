@@ -57,18 +57,18 @@ Two private RFC 1918 subnets:
 
 | Device / Interface | IP Address | Gateway | DNS |
 | :--- | :--- | :--- | :--- |
-| VirtualBox NAT Network gateway | `172.16.10.1` | n/a | n/a |
-| pfSense WAN | `172.16.10.2` | `172.16.10.1` | `8.8.8.8` |
-| Kali Linux | `172.16.10.10` | `172.16.10.1` | `8.8.8.8` |
+| **VirtualBox NAT Network gateway** | `172.16.10.1` | n/a | n/a |
+| **pfSense WAN** | `172.16.10.2` | `172.16.10.1` | `8.8.8.8` |
+| **Kali Linux** | `172.16.10.10` | `172.16.10.1` | `8.8.8.8` |
 
 **Secure_LAN: 192.168.10.0/24**
 
 | Device / Interface | IP Address | Gateway | DNS |
 | :--- | :--- | :--- | :--- |
-| pfSense LAN | `192.168.10.1` | n/a (it is the gateway) | pfSense DNS Resolver (own lookups only) |
-| Windows Server (Domain Controller) | `192.168.10.10` | `192.168.10.1` | `127.0.0.1` |
-| Windows 11 | `192.168.10.20` | `192.168.10.1` | `192.168.10.10` |
-| Wazuh SIEM | `192.168.10.30` | `192.168.10.1` | `192.168.10.10` |
+| **pfSense LAN** | `192.168.10.1` | n/a (it is the gateway) | pfSense DNS Resolver (own lookups only) |
+| **Windows Server (Domain Controller)** | `192.168.10.10` | `192.168.10.1` | `127.0.0.1` |
+| **Windows 11** | `192.168.10.20` | `192.168.10.1` | `192.168.10.10` |
+| **Wazuh SIEM** | `192.168.10.30` | `192.168.10.1` | `192.168.10.10` |
 
 
 **Design decisions**
