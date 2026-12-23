@@ -5,11 +5,11 @@ Hello, welcome to my SIEM detection lab.
 This project demonstrates configuration, threat simulation and detection of different SOC tools.
 
 ## Lab Architecture
-- **pfSense Firewall**: x
-- **Suricata IDS:** x
-- **Wazuh Server**: x
-- **Windows Server**: Domain Controller
-- **Windows 11 endpoint**: Domain-joined workstation. Sysmon and Wazuh agent.
+- **pfSense**: Perimeter firewall (Layer 3-4)
+- **Suricata:** IDS (Layer 3–7)
+- **Wazuh Server**: SIEM. Collects & correlates logs.
+- **Windows Server**: Domain Controller.
+- **Windows 11 endpoint**: Domain joined workstation.
 - **Kali Linux**: Attack machine used to simulate threats.
 - **VirtualBox**: Virtual infrastructure.
 
@@ -26,22 +26,6 @@ To effectively monitor and analyse security events, the detection lab uses a cen
 | **Endpoint Activity** | Windows Event Logs & Sysmon | Wazuh Agent (Lightweight agent, port 1514) | Wazuh SIEM (Central location) | 
 | **Network Activity** | pfSense Firewall Logs | Remote Logging Protocol (Syslog streaming over the network, port 514) | Wazuh SIEM (Central location) | 
 | **Intrusion Detection** | Suricata Logs (Hosted on pfSense) | Remote Logging Protocol (Forwarded alongside pfSense system logs, port 514) | Wazuh SIEM (Central location) | 
-
-
-## Tech Stack
-
-
-
-| Component | Role | Version |
-| --- | --- | --- |
-| Oracle VirtualBox | Virtualisation | 7.2.22 |
-| pfSense | Perimeter firewall (Layer 3/4) | 2.9.0 |
-| Suricata | IDS (Layer 3–7) | 7.0.10 |
-| Wazuh | SIEM | 4.14.10 |
-| Windows Server 2022 | Domain controller | 21H2 |
-| Windows 11 Pro | Endpoint | 26H2 |
-| Kali Linux | Attacker | 2026.3 |
-
 
 
 
