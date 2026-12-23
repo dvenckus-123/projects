@@ -287,7 +287,7 @@ Add this to `/var/ossec/etc/ossec.conf` on the manager:
 - `Services > Suricata > Interfaces > Edit`: enable **Send Alerts to System Log**.
 - `Status > System Logs > Settings`: enable remote logging to `192.168.10.30:514` (UDP, BSD RFC 3164 format) and include **System Events**.
 
-### Step 3: Write the custom decoder and rule
+### Step 3: Add custom decoder and rule
 
 > **Gotcha: pfSense omits the hostname in Suricata syslog headers.**
 > Wazuh's pre-decoder then mistakes `suricata` for the hostname, so none of the built-in decoders matched. I wrote a PCRE2 decoder that matches on `suricata[PID]:` directly.
