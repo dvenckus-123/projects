@@ -36,6 +36,8 @@ Based on Oracle's [networking modes documentation](https://docs.oracle.com/en/vi
 | **Contains** | Kali Linux, pfSense WAN | Windows Server, Windows 11, Wazuh, pfSense LAN |
 | **Security zone** | Untrusted | Trusted |
 
+<br> 
+
 ### VM network adapters
 
 | Virtual Machine | Adapter 1 | Adapter 2 |
@@ -45,6 +47,8 @@ Based on Oracle's [networking modes documentation](https://docs.oracle.com/en/vi
 | **Windows Server** | Internal Network (Secure_LAN) | Disabled |
 | **Windows 11** | Internal Network (Secure_LAN) | Disabled |
 | **Wazuh SIEM** | Internal Network (Secure_LAN) | Disabled |
+
+<br> 
 
 ### IP addressing plan
 
