@@ -193,13 +193,13 @@ Browse to `http://192.168.10.1` from Windows 11, log in with the default credent
 ### General settings
 - **Timezone:** `System > General Setup > Localization`. Set it correctly so log timestamps line up across pfSense, Suricata and Wazuh.
 - **DNS Resolver:** `Services > DNS Resolver`. Make sure it is enabled so pfSense can act as the upstream resolver for the Domain Controller (external lookups like `www.google.com` get forwarded to pfSense).
-- **Unblock private network ranges on WAN:** pfSense blocks private (RFC 1918) source addresses on the WAN interface by default. External_WAN uses `172.16.10.0/24`, which falls inside the blocked `172.16.0.0/12` range, so Kali's traffic would be silently dropped at the firewall. Fix: `Interfaces > WAN > Reserved Networks`, untick **Block private networks and loopback addresses**.
+- **Private network ranges on WAN:** pfSense blocks private (RFC 1918) addresses on the WAN interface by default. External_WAN uses `172.16.10.0/24`, which falls inside the blocked `172.16.0.0/12` range, so Kali's traffic would be silently dropped at the firewall. Fix: `Interfaces > WAN > Reserved Networks`, untick **Block private networks and loopback addresses**.
 
 
 ### Installing Suricata
 Installed via the Package Manager (`System > Package Manager > Available Packages > suricata`). Then under `Services > Suricata`:
-- Enabled the **Emerging Threats Open (ET Open)** ruleset and ran an update to pull the latest signatures.
-- Enabled the required rule categories under `Interface Settings > LAN Categories` and restarted Suricata on the LAN interface so they take effect.
+- Enable the **Emerging Threats Open (ET Open)** ruleset and run an update to pull the latest signatures.
+- Enable the required rule categories under `Interface Settings > LAN Categories` and restart Suricata on the LAN interface so they take effect.
 
 <img width="1422" height="1022" alt="image" src="https://github.com/user-attachments/assets/8399ef62-14a5-4af5-80f8-68852fb48be5" />
 
@@ -210,7 +210,7 @@ Suricata listens on **LAN**, not WAN, because:
 - Alerts show the real internal IP of the affected machine, which makes it easy to correlate with endpoint logs.
 
 ### Decision: stay in IDS mode, not IPS
-Suricata runs as an **IDS** (detect and alert, no blocking). One goal of the lab is to observe attacks at several layers. If Suricata blocked a Hydra brute-force at the perimeter, the attempts would never reach the Windows machine and I would lose the failed-logon events (Event ID `4625`) that I want to correlate with the network alerts.
+Suricata runs as an **IDS** (detect and alert, no blocking). One goal of the lab is to observe attacks at several layers. If Suricata blocked a Hydra brute-force at the perimeter, the attempts would never reach the Windows machine and I would lose the failed logon events (Event ID `4625`) that I want to correlate with the network alerts.
 
 <img width="1418" height="170" alt="image" src="https://github.com/user-attachments/assets/97332770-da1f-4ded-aedc-8ed69b63d77d" />
 
