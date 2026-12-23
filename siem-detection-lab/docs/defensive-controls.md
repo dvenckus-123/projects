@@ -1,3 +1,5 @@
+# Network Controls
+
 **Network Segmentation (External_WAN / Secure_LAN)**
 The lab is split into an untrusted external zone and an isolated internal zone using separate virtual switches, with pfSense as the only path between them. This mirrors real enterprise network design, where corporate systems are never directly internet-facing, and forces every attack to cross a defined chokepoint rather than reach targets directly.
 
