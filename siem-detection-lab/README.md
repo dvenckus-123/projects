@@ -69,7 +69,7 @@ See [Defensive Controls](docs/defensive-controls.md) for more details.
 
 **Detection & Response**
 
-* Wazuh SIEM & log correlation.
+* Wazuh SIEM log collection & correlation.
 * Threat intelligence enrichment (VirusTotal)
 
 
