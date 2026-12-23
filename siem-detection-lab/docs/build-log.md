@@ -87,6 +87,8 @@ Two private RFC 1918 subnets:
 - **DNS split:** Secure_LAN devices use the DC for internal DNS and domain joins. The DC forwards external queries to pfSense, because Secure_LAN has no other route out.
 - **NAT Network gateway:** VirtualBox assigns the first address (`.1`) to the NAT Network gateway. Confirm with `VBoxManage natnetwork list` if using Linux.
 
+<br> 
+
 ### Creating the networks in VirtualBox
 
 **External_WAN:** `Network > NAT Networks > Create`
@@ -105,7 +107,7 @@ Attach adapter 1 of pfSense and Kali to `NAT Network` > `External_WAN`.
 <img width="696.75" height="414" alt="image" src="https://github.com/user-attachments/assets/97882d27-1f08-4a75-9874-9f7fd1d0dcf1" />
 -->
 
----
+<br> 
 
 ## 2. pfSense Installation
 
