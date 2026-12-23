@@ -24,11 +24,11 @@ To effectively monitor and analyse security events, the detection lab uses a cen
 
 
 
-| **Telemetry Type** | **Data Generation (The Sources)** | **Collection & Shipping (The Transport)** | **Ingestion & Analysis (The Destination)** | **What You Detect / Monitor** |
+| **Telemetry Type** | **Data Generation (The Sources)** | **Collection & Shipping (The Transport)** | **Ingestion & Analysis (The Destination)** | 
 | :--- | :--- | :--- | :--- | :--- |
-| **Endpoint Activity** | Windows Event Logs & Sysmon | **Wazuh Agent** (Lightweight agent over port 1514) | **Wazuh SIEM** (Central location) | Process creations, malicious PowerShell commands, registry changes, and local account logons. |
-| **Network Activity** | pfSense Firewall Logs | **Remote Logging Protocol** (Syslog streaming natively over the network) | **Wazuh SIEM** (Central location) | Blocked traffic, inbound port scans, and unauthorized access attempts at the perimeter. |
-| **Intrusion Detection** | Suricata Logs (Hosted on pfSense) | **Remote Logging Protocol** (Forwarded seamlessly alongside pfSense system logs) | **Wazuh SIEM** (Central location) | Known malware signatures, Command and Control (C2) traffic, and network exploitation attempts. |
+| **Endpoint Activity** | Windows Event Logs & Sysmon | **Wazuh Agent** (Lightweight agent, port 1514) | **Wazuh SIEM** (Central location) | 
+| **Network Activity** | pfSense Firewall Logs | **Remote Logging Protocol** (Syslog streaming natively over the network) | **Wazuh SIEM** (Central location) | 
+| **Intrusion Detection** | Suricata Logs (Hosted on pfSense) | **Remote Logging Protocol** (Forwarded seamlessly alongside pfSense system logs) | **Wazuh SIEM** (Central location) | 
 
 
 ## Tech Stack
