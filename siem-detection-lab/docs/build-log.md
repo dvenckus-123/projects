@@ -17,8 +17,6 @@ pfSense has three roles:
 - **Router:** routes traffic between the two networks.
 - **Suricata IDS:** monitors traffic for suspicious activity.
 
-<img width="752" height="677" alt="Untitled Diagram (3)" src="https://github.com/user-attachments/assets/cde3df03-30c5-4c84-9c8e-28532210bf6a" />
-
 <img width="752" height="677" alt="Untitled Diagram" src="https://github.com/user-attachments/assets/3d81e87b-f0d7-4ece-95be-1f1e196bfc58" />
 
 
