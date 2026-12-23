@@ -893,12 +893,6 @@ Wazuh raised alerts for:
 
 <img width="1697" height="266" alt="image" src="https://github.com/user-attachments/assets/69769bfa-2802-432c-bad7-ad79fec9b620" />
 
----
-
-## Next Steps
-
-- Generate a safe Suricata test alert with [testmynids.org](https://testmynids.org/) as a second confirmation, alongside the BlackSun test.
-- Bring up Kali on External_WAN and run Hydra brute-force attempts against `Bob`, then correlate Suricata alerts (network layer), Event ID `4625` (failed logon), and Event ID `4740` (lockout) in Wazuh.
 
 ## 14. Kali Linux (Attacker Machine)
 
@@ -911,8 +905,8 @@ Wazuh raised alerts for:
    ```bash
    7z x kali-linux-2026.2-virtualbox-amd64.7z
    ```
-3. Add the `.vbox` file to VirtualBox via `Machine > Add` ⚠️ (your original said "Open"; check the menu name in your version).
-4. Enable adapter 1 and attach it to `NAT Network` > External_WAN.
+3. Add the `.vbox` file to VirtualBox via `Machine > Add`.
+4. Enable adapter 1 and attach it to `NAT Network > External_WAN`.
 5. Set a static IP inside the OS, per the addressing plan:
    - IP `172.16.10.10/24`
    - Gateway `172.16.10.1`
@@ -935,13 +929,11 @@ Kali sits on the WAN side, so it can't reach `192.168.10.20` directly. I added a
 
 <img width="1431" height="307" alt="image" src="https://github.com/user-attachments/assets/05a878c0-c23a-45e1-ac6b-85a8a7528bf6" />
 
-*(Port forward rule)*
 
 <br>
 
 pfSense also creates matching WAN firewall rule automatically to allow that traffic through:
 <img width="1435" height="282" alt="image" src="https://github.com/user-attachments/assets/f2d08a4e-b466-4c3d-9783-0f3de7ecb57e" />
-*(WAN rule)*
 
 
 ### Confirm PC1 is listening
@@ -966,11 +958,7 @@ nmap -p 3389 172.16.10.2
 
 <img width="822" height="281" alt="image" src="https://github.com/user-attachments/assets/f090a307-8041-47d8-8d19-a70a0c869b27" />
 
-This also depends on the earlier **Block private networks** fix (section 4). Without it, pfSense would drop Kali's private-range traffic before the port forward ever applied.
-
 
 Verify from kali that port forwarding and windows RDP are working correctly with `xfreerdp /v:172.16.10.2 /u:bob /d:lab.local /cert:ignore`. enter the password for bob's account. this will establish an interactive windows session.
-
-> ✏️ ADD (gotcha) if the port showed as `closed` or `filtered` on the first attempt, what it was and which of the three layers was responsible: RDP disabled on PC1, the pfSense rule, or the Windows firewall.
 
 
