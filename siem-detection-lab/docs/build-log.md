@@ -212,16 +212,16 @@ Suricata runs as an **IDS** (detect and alert, no blocking). One goal of the lab
 
 <img width="1418" height="170" alt="image" src="https://github.com/user-attachments/assets/97332770-da1f-4ded-aedc-8ed69b63d77d" />
 
-
+<br> 
 
 ## 5. Wazuh SIEM Installation
 
 I used Wazuh's pre-built [VM image (OVA)](https://documentation.wazuh.com/current/deployment-options/virtual-machine/virtual-machine.html). It runs Amazon Linux 2023 and includes the Wazuh manager 4.14.10, Filebeat-OSS 7.10.2, the Wazuh indexer 4.14.10, and the Wazuh dashboard 4.14.10.
 
 1. Import via `File > Import Appliance` (no settings need changing).
-2. **Graphics controller:** set to `VMSVGA` (Settings > Display > Expert mode). Wazuh recommends this to avoid freezes.
+2. **Graphics controller:** set to VMSVGA (Settings > Display > Expert mode). Wazuh recommends this to avoid freezes.
 3. **Network:** enable adapter 1, attach to Internal Network Secure_LAN.
-4. Start the VM and log in with the default credentials (`wazuh-user` / `wazuh`).
+4. Start the VM and log in with the default credentials.
 
 **Set a static IP** in `/etc/systemd/network/20-eth0.network`:
 
@@ -232,14 +232,15 @@ Name=eth0
 [Network]
 Address=192.168.10.30/24
 Gateway=192.168.10.1
-DNS=192.168.10.1
+DNS=192.168.10.10
 ```
 
 Apply with `sudo systemctl restart systemd-networkd`.
 
-Open the dashboard from Windows 11 at `https://192.168.10.30` (default login `admin` / `admin`)
+Open the dashboard from Windows 11 at `https://192.168.10.30` and log in with the default credentials.
 
----
+<br> 
+
 
 ## 6. Wazuh Agent on Windows 11
 
