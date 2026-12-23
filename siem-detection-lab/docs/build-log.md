@@ -66,7 +66,7 @@ Two private RFC 1918 subnets:
 | Device / Interface | IP Address | Gateway | DNS |
 | :--- | :--- | :--- | :--- |
 | VirtualBox NAT Network gateway | `172.16.10.1` | n/a | n/a |
-| **pfSense WAN | `172.16.10.2` | `172.16.10.1` | `8.8.8.8` |
+| pfSense WAN | `172.16.10.2` | `172.16.10.1` | `8.8.8.8` |
 | Kali Linux | `172.16.10.10` | `172.16.10.1` | `8.8.8.8` |
 
 <br> 
@@ -138,7 +138,7 @@ Attach adapter 1 of pfSense and Kali to `NAT Network` > External_WAN.
 - **Interface assignment:** check the MAC addresses under VM Settings > Network first, so you assign the right adapter to the right role.
   - WAN = `em0` (the External_WAN adapter)
   - LAN = `em1` (the Secure_LAN adapter)
-- **WAN configuration:** static, `172.16.10.2/24`, gateway `172.16.10.1`, DNS `8.8.8.8`, local resolver off (use the remote DNS server, not pfSense's own).
+- **WAN configuration:** static, `172.16.10.2/24`, gateway `172.16.10.1`, DNS `8.8.8.8`.
 - **Edition:** Community Edition (free).
 - **Filesystem:** ZFS (GPT), Stripe (no redundancy needed in a lab), target disk `da0`.
 - **Version:** Current Stable (2.9.0).
@@ -150,9 +150,8 @@ Attach adapter 1 of pfSense and Kali to `NAT Network` > External_WAN.
 
 <img width="724.5" height="495.5625" alt="image" src="https://github.com/user-attachments/assets/ffcf705a-9e35-4c58-a38d-1a304dcb3688" />
 
-The rest of pfSense is configured through the web GUI, which needs a browser *inside* Secure_LAN. The Windows 11 endpoint is the natural next step.
+The rest of pfSense is configured through the web GUI, which needs a browser inside Secure_LAN. The Windows 11 endpoint is the natural next step.
 
----
 
 ## 3. Windows 11 Workstation
 
