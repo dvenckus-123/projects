@@ -19,6 +19,9 @@ pfSense has three roles:
 
 <img width="752" height="677" alt="Untitled Diagram (3)" src="https://github.com/user-attachments/assets/cde3df03-30c5-4c84-9c8e-28532210bf6a" />
 
+<img width="752" height="677" alt="Untitled Diagram" src="https://github.com/user-attachments/assets/3d81e87b-f0d7-4ece-95be-1f1e196bfc58" />
+
+
 ### VirtualBox networking modes
 
 Based on Oracle's [networking modes documentation](https://docs.oracle.com/en/virtualization/virtualbox/7.2/user/networkingdetails.html#networkingmodes):
