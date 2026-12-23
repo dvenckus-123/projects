@@ -8,6 +8,7 @@ pfSense sits at the boundary between External_WAN and Secure_LAN, filtering and 
 
 **Intrusion Detection/Prevention (Suricata)**
 Suricata runs on pfSense, inspecting traffic for known-malicious signatures using the ET Open ruleset. Running in IDS (alert only) mode for this lab, it generates alerts on suspicious traffic like brute-force attempts without blocking them, which lets the attack reach Windows 11 so the full detection chain can be observed end to end.
+<br>
 
 ## Endpoint Controls
 
@@ -19,6 +20,7 @@ Wazuh’s FIM module watches a defined directory on Windows 11 in real time, ale
 
 **Active Directory Account Lockout Policy**
 A domain lockout threshold stops repeated failed logons after a set number of attempts, turning a sustained brute-force attempt into an automatic lockout event rather than an endless string of individual failures. It also means the brute-force simulation generates domain account authentication events instead of local account ones, which is the far more realistic scenario for a SOC analyst to actually encounter and investigate.
+<br>
 
 ## Detection & Response
 
