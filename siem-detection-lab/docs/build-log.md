@@ -27,6 +27,8 @@ Based on Oracle's [networking modes documentation](https://docs.oracle.com/en/vi
 - **NAT Network (External_WAN):** a shared virtual network where VMs can talk to each other and reach the internet through VirtualBox's NAT engine. Hosts Kali and the pfSense WAN interface.
 - **Internal Network (Secure_LAN):** a private, isolated virtual switch. VMs can talk to each other but not to the host or external networks, so they depend on pfSense for everything else. Hosts Windows Server, Windows 11, Wazuh, and the pfSense LAN interface.
 
+<br> 
+
 | Feature | External_WAN | Secure_LAN |
 | :--- | :--- | :--- |
 | **VirtualBox mode** | NAT Network | Internal Network |
