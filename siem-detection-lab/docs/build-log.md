@@ -188,18 +188,13 @@ I used VirtualBox's unattended install to skip the setup screens.
 
 ## 4. pfSense Web GUI and Suricata
 
-Browse to `http://192.168.10.1` from Windows 11, log in with the default credentials, and **change the default password immediately**.
+Browse to `http://192.168.10.1` from Windows 11, log in with the default credentials, and change the default password.
 
 ### General settings
 - **Timezone:** `System > General Setup > Localization`. Set it correctly so log timestamps line up across pfSense, Suricata and Wazuh.
-- **DNS Resolver:** `Services > DNS Resolver`. Make sure it is enabled so pfSense can act as the upstream resolver for the Domain Controller (the DC handles AD DNS; external lookups like `www.google.com` get forwarded to pfSense).
+- **DNS Resolver:** `Services > DNS Resolver`. Make sure it is enabled so pfSense can act as the upstream resolver for the Domain Controller (external lookups like `www.google.com` get forwarded to pfSense).
+- **Unblock private network ranges on WAN:** pfSense blocks private (RFC 1918) source addresses on the WAN interface by default. External_WAN uses `172.16.10.0/24`, which falls inside the blocked `172.16.0.0/12` range, so Kali's traffic would be silently dropped at the firewall. Fix: `Interfaces > WAN > Reserved Networks`, untick **Block private networks and loopback addresses**.
 
-> 📸 **SCREENSHOT:** DNS Resolver settings page. This is a key config and ties into the DNS gotcha below.
-
-> **Gotcha: WAN drops traffic from private IPs**
-> pfSense blocks private (RFC 1918) source addresses on the WAN interface by default. External_WAN uses `172.16.10.0/24`, which falls inside the blocked `172.16.0.0/12` range, so Kali's traffic was being silently dropped at the firewall.
-> **Fix:** `Interfaces > WAN > Reserved Networks`, untick **Block private networks and loopback addresses**. (This is fine here because the WAN is a simulated attacker network. On a real internet-facing firewall you would leave it on.)
-> ✏️ ADD: what you saw when it was broken (failed ping/scan from Kali, or a firewall log entry for the blocked packet).
 
 ### Installing Suricata
 Installed via the Package Manager (`System > Package Manager > Available Packages > suricata`). Then under `Services > Suricata`:
