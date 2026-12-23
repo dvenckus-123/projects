@@ -432,7 +432,7 @@ Restart the agent, then create, edit and delete a text file in that folder. Unde
    ```
 3. Restart the Wazuh manager.
 
-`syscheck` is the internal name for Wazuh's FIM module (and the rule group attached to all FIM alerts). Putting it inside the <integration> block tells the Wazuh manager to run this integration only when a 'syscheck' rule triggers. 
+**syscheck** is the internal name for Wazuh's FIM module (and the rule group attached to all FIM alerts). Putting it inside the <integration> block tells the Wazuh manager to run this integration only when a syscheck rule triggers. 
 
 **Free-tier rate limit:** The free API allows roughly 4 requests per minute and 500 per day. Dropping several files into the monitored folder at once will hit the ceiling and some lookups will fail.
 
@@ -442,12 +442,10 @@ When a file lands in the monitored folder, the agent computes its MD5, SHA1 and 
 ### Validation with the EICAR test file
 [EICAR](https://www.eicar.org/download-anti-malware-testfile/) is a harmless string that every compliant antivirus engine treats as a test "virus", so it safely triggers detection.
 
-> **Order matters:** run this validation *before* configuring the active response in section 10. Once that is in place, Wazuh deletes the EICAR file automatically, so it will no longer stay in the folder.
 
-> ⚠️ Did you turn Defender real-time protection off for this test? If so, say so here. Section 10 explains why it matters: Defender also recognizes EICAR and would remove it first.
-
-1. Download it into `C:\Users\Public\Downloads`.
-2. Check `Threat Intelligence > Threat Hunting > Events`.
+1.  Disable Defender real-time protection.
+2.  Download EICAR file into `C:\Users\Public\Downloads`.
+3.  Check `Threat Intelligence > Threat Hunting > Events`.
 
 **Result:** Wazuh detected the download in real time, and VirusTotal flagged it, with 59 of 61 engines marking it malicious. This confirms FIM and the VirusTotal integration work end to end.
 
@@ -455,7 +453,8 @@ When a file lands in the monitored folder, the agent computes its MD5, SHA1 and 
 <img width="926" height="951" alt="image" src="https://github.com/user-attachments/assets/b0ac8bc5-4386-417c-bf01-5e8bdd7d0768" />
 <img width="1803" height="514" alt="image" src="https://github.com/user-attachments/assets/7bc05b00-9ff4-4d0b-ac2e-aff072598261" />
 
----
+<br>
+
 
 ## 10. Automated Malware Removal: VirusTotal Active Response
 
