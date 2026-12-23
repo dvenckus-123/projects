@@ -36,7 +36,6 @@ Based on Oracle's [networking modes documentation](https://docs.oracle.com/en/vi
 | **Contains** | Kali Linux, pfSense WAN | Windows Server, Windows 11, Wazuh, pfSense LAN |
 | **Security zone** | Untrusted | Trusted |
 
-<br> 
 
 ### VM network adapters
 
@@ -48,7 +47,6 @@ Based on Oracle's [networking modes documentation](https://docs.oracle.com/en/vi
 | **Windows 11** | Internal Network (Secure_LAN) | Disabled |
 | **Wazuh SIEM** | Internal Network (Secure_LAN) | Disabled |
 
-<br> 
 
 ### IP addressing plan
 
@@ -57,7 +55,6 @@ Two private RFC 1918 subnets:
 - **External_WAN:** `172.16.10.0/24`
 - **Secure_LAN:** `192.168.10.0/24`
 
-  <br> 
 
 **External_WAN: 172.16.10.0/24**
 
@@ -67,7 +64,6 @@ Two private RFC 1918 subnets:
 | pfSense WAN | `172.16.10.2` | `172.16.10.1` | `8.8.8.8` |
 | Kali Linux | `172.16.10.10` | `172.16.10.1` | `8.8.8.8` |
 
-<br> 
 
 **Secure_LAN: 192.168.10.0/24**
 
@@ -78,7 +74,6 @@ Two private RFC 1918 subnets:
 | Windows 11 | `192.168.10.20` | `192.168.10.1` | `192.168.10.10` |
 | Wazuh SIEM | `192.168.10.30` | `192.168.10.1` | `192.168.10.10` |
 
-<br> 
 
 **Design decisions**
 - **Static IPs, no DHCP:** firewalls and servers should never change address, so the DC doesn't hand out leases.
