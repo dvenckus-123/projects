@@ -289,12 +289,11 @@ Add this to `/var/ossec/etc/ossec.conf` on the manager:
 
 ### Step 3: Add custom decoder and rule
 
-> **Gotcha: pfSense omits the hostname in Suricata syslog headers.**
-> Wazuh's pre-decoder then mistakes `suricata` for the hostname, so none of the built-in decoders matched. I wrote a PCRE2 decoder that matches on `suricata[PID]:` directly.
+None of the built-in decoders recognise Suricata's syslog messages sent by pfSense. We need a custom decoder to parse and structure raw Suricata syslog messages, and a rule to evaluate those fields to detect threats, assign severity levels and trigger alerts. 
 
 **Before: confirming the problem**
 
-This is what the raw syslog messages look like when they arrive on the Wazuh manager, before any decoder processes them:
+This is what the raw Suricata syslog messages look like when they arrive on the Wazuh manager, before any decoder processes them:
 
 <img width="1922" height="80" alt="image" src="https://github.com/user-attachments/assets/d8b2f2a1-f5e5-4440-8e0d-49a5b6f0f141" />
 
