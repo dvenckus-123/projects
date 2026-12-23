@@ -212,7 +212,7 @@ Suricata runs as an **IDS** (detect and alert, no blocking). One goal of the lab
 
 <img width="1418" height="170" alt="image" src="https://github.com/user-attachments/assets/97332770-da1f-4ded-aedc-8ed69b63d77d" />
 
-<br> 
+<br>
 
 ## 5. Wazuh SIEM Installation
 
@@ -244,7 +244,7 @@ Open the dashboard from Windows 11 at `https://192.168.10.30` and log in with th
 
 ## 6. Wazuh Agent on Windows 11
 
-The agent is a lightweight service on the endpoint that collects logs, monitors file integrity (FIM), detects malware, and runs security configuration assessments, then ships everything to the Wazuh manager.
+The agent is a lightweight service on the endpoint that collects logs, monitors file integrity (FIM) and runs security configuration assessments, then ships everything to the Wazuh manager.
 
 1. In the dashboard: `Agents management > Summary > Deploy new agent`. Choose Windows, enter the manager IP, and name the agent `PC1`.
 2. Run the generated command in PowerShell on Windows 11:
@@ -257,11 +257,7 @@ Agent files live in `C:\Program Files (x86)\ossec-agent`.
 
 <img width="1778" height="484" alt="image" src="https://github.com/user-attachments/assets/b7789023-af44-4593-b10e-6619f698338b" />
 
-(*Agent active in Wazuh dashboard*)
-
-
----
-
+<br> 
 
 ## 7. pfSense Suricata Alerts into Wazuh
 
@@ -270,9 +266,6 @@ Agent files live in `C:\Program Files (x86)\ossec-agent`.
 **Problem:** Wazuh expects Suricata logs as JSON (`eve.json`), but pfSense forwards them over syslog as plain text. That needs a custom decoder and rule.
 
 ### Step 1: Make Wazuh listen for syslog
-
-> **Gotcha: Wazuh doesn't accept syslog by default.**
-> pfSense's logs went nowhere until I enabled a syslog listener on the Wazuh manager.
 
 Add this to `/var/ossec/etc/ossec.conf` on the manager:
 
