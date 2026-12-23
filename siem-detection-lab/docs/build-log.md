@@ -682,7 +682,7 @@ Restart-Service -Name WazuhSvc
 </integration>
 ```
 
-Keep a single VirusTotal `<integration>` block. Two blocks would look up every file twice and use up the free-tier quota from section 9 twice as fast. With this change, only files added or modified in the Downloads folder trigger lookups, not every FIM alert.
+Keep a single VirusTotal `<integration>` block. Two blocks would look up every file twice and use up the free-tier quota from section 9 twice as fast. This configuration triggers 'virustotal.py' exclusively when rule ID 100202 or 100203 fires, not on every file change as seen before. 
 
 **3. Trigger the removal program on a positive match.** Add to the same `ossec.conf`:
 
@@ -733,8 +733,6 @@ sudo systemctl restart wazuh-manager
 
 ### Test with EICAR
 
-> **Prerequisite: turn off Microsoft Defender real-time protection first.** Defender also recognizes EICAR and would remove it before Wazuh gets a chance to act, so the test would show nothing. Turn it off under Windows Security for the test only, and turn it back on afterwards.
-
 Download the EICAR test file into the monitored folder:
 
 ```powershell
@@ -754,20 +752,16 @@ That's the whole chain working with no analyst involved: file lands, VirusTotal 
 <img width="1871" height="347" alt="image" src="https://github.com/user-attachments/assets/85591d32-20eb-4a10-a5ff-60f54873115d" />
 
 
-
----
-
 ## 11. Domain Controller and Active Directory
 
-**Why:** brute-force attempts against a domain account generate domain authentication events, which is what a SOC analyst actually triages day to day. Local-account brute force is rare in an enterprise. I also want to deploy lockout policies from the DC.
+**Why:** brute-force attempts against a domain account generate domain authentication events, which is what a SOC analyst actually triages day to day. Local account brute force is rare in an enterprise. I also want to deploy lockout policy from the DC.
 
-> Confirm FIM and VirusTotal work cleanly *before* joining the domain, so any later breakage is easy to isolate.
 
 **VM:** Windows Server 2022 ([evaluation ISO](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022)), 4096 MB RAM, 2 vCPUs, 50 GB disk, static IP `192.168.10.10`.
 
 ### Setup
-1. **Promote to DC:** Server Manager > Add Roles > Active Directory Domain Services, then run the promotion wizard.
-2. **DNS forwarder:** in DNS Manager, point the forwarder at pfSense's LAN interface (`192.168.10.1`). This is the DNS split from section 1: the DC answers for the domain, pfSense answers for everything else.
+1. **Promote to DC:** 'Server Manager > Add Roles > Active Directory Domain Services', then run the promotion wizard.
+2. **DNS forwarder:** in DNS Manager, point the forwarder at pfSense's LAN interface (`192.168.10.1`). The DC answers for the domain, pfSense answers for everything else.
 
 <img width="452.25" height="533.25" alt="image" src="https://github.com/user-attachments/assets/1c9abf76-d0b9-4bd7-a233-6abcff191866" />
 
@@ -780,7 +774,7 @@ That's the whole chain working with no analyst involved: file lands, VirusTotal 
 2. Go to `Computer Configuration > Policies > Windows Settings > Security Settings > Account Policies > Account Lockout Policy`.
 3. Set **Account lockout threshold** to `5`.
 4. Run `gpupdate /force` on the DC.
-5. **Test:** enter a wrong password 5 times for Bob on Windows 11, then check the DC's Security log for Event ID `4740` (account lockout).
+5. **Test:** enter a wrong password 5 times for 'Bob' on Windows 11, then check the DC's Security log for Event ID `4740` (account lockout).
 
 <img width="1444" height="931" alt="image" src="https://github.com/user-attachments/assets/f24c9056-cbdd-433c-823f-3b19c20d70eb" />
 
