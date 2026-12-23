@@ -419,11 +419,9 @@ Restart the agent, then create, edit and delete a text file in that folder. Unde
 
 [VirusTotal](https://www.virustotal.com) (owned by Google) checks files, URLs, domains and IPs against 70+ antivirus engines and scanners. Integrating it with Wazuh enriches FIM alerts with reputation data automatically, which speeds up triage. Official [documentation](https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/virus-total-integration.html).
 
-> Anything uploaded to VirusTotal is public. Don't submit sensitive files.
-
 ### Setup
 1. Create a free VirusTotal account and generate an API key.
-2. Add this to `ossec.conf` on the **Wazuh server** (not the agent):
+2. Add this to `ossec.conf` on the Wazuh server (not the agent):
    ```xml
    <integration>
      <name>virustotal</name>
@@ -434,13 +432,12 @@ Restart the agent, then create, edit and delete a text file in that folder. Unde
    ```
 3. Restart the Wazuh manager.
 
-This is the broad version: with `<group>syscheck</group>`, VirusTotal looks up files from every FIM alert, so it covers every directory FIM monitors. Only `C:\Users\Public\Downloads` is monitored in real time for now. I use this version to validate the integration below, and section 10 narrows it to the Downloads folder only.
+`syscheck` is the internal name for Wazuh's FIM module (and the rule group attached to all FIM alerts). Putting it inside the <integration> block tells the Wazuh manager to run this integration only when a 'syscheck' rule triggers. 
 
-> **Gotcha: free-tier rate limit**
-> The free API allows roughly 4 requests per minute and 500 per day. Dropping several files into the monitored folder at once will hit the ceiling and some lookups will fail.
+**Free-tier rate limit:** The free API allows roughly 4 requests per minute and 500 per day. Dropping several files into the monitored folder at once will hit the ceiling and some lookups will fail.
 
 ### How the lookup works
-When a file lands in the monitored folder, the agent computes its MD5, SHA1 and SHA256 hashes locally and sends **only the hashes** to the manager (the file itself is never uploaded). The FIM alert prompts the manager's `wazuh-integratord` daemon to pass the hash to the VirusTotal API via `virustotal.py`. VirusTotal checks whether that hash matches known malware and returns a JSON report, which Wazuh parses into a high-severity alert.
+When a file lands in the monitored folder, the agent computes its MD5, SHA1 and SHA256 hashes locally and sends **only the hashes** to the manager (the file itself is never uploaded). The FIM alert prompts the manager's `wazuh-integratord` daemon to pass the hash to the VirusTotal API via `virustotal.py` (Wazuh's built-in Python integration script on the Wazuh manager). VirusTotal checks whether that hash matches known malware and returns a JSON report, which Wazuh parses into a high-severity alert.
 
 ### Validation with the EICAR test file
 [EICAR](https://www.eicar.org/download-anti-malware-testfile/) is a harmless string that every compliant antivirus engine treats as a test "virus", so it safely triggers detection.
