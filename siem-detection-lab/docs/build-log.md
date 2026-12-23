@@ -1,4 +1,4 @@
-# SIEM Detection Lab: Build Log
+# Build Log
 
 This log covers how I built the lab, the decisions behind each setting, and the problems I hit along the way.
 
