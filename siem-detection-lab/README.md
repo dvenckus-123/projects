@@ -25,7 +25,7 @@ To effectively monitor and analyse security events, the detection lab uses a cen
 
 
 | **Telemetry Type** | **Data Generation (The Sources)** | **Collection & Shipping (The Transport)** | **Ingestion & Analysis (The Destination)** | 
-| :--- | :--- | :--- | :--- | :--- |
+| :--- | :--- | :--- | :--- |
 | **Endpoint Activity** | Windows Event Logs & Sysmon | **Wazuh Agent** (Lightweight agent, port 1514) | **Wazuh SIEM** (Central location) | 
 | **Network Activity** | pfSense Firewall Logs | **Remote Logging Protocol** (Syslog streaming natively over the network) | **Wazuh SIEM** (Central location) | 
 | **Intrusion Detection** | Suricata Logs (Hosted on pfSense) | **Remote Logging Protocol** (Forwarded seamlessly alongside pfSense system logs) | **Wazuh SIEM** (Central location) | 
