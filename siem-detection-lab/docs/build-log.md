@@ -74,12 +74,12 @@ Two private RFC 1918 subnets:
 **Design decisions**
 - **Static IPs, no DHCP:** firewalls and servers should never change address, so the DC doesn't hand out leases.
 - **DNS split:** Secure_LAN devices use the DC for internal DNS and domain joins. The DC forwards external queries to pfSense, because Secure_LAN has no other route out.
-- **NAT Network gateway:** VirtualBox assigns the first address (`.1`) to the NAT Network gateway. Confirm with `VBoxManage natnetwork list`.
+- **NAT Network gateway:** VirtualBox assigns the first address (`.1`) to the NAT Network gateway. Confirm with `VBoxManage natnetwork list` if using Linux.
 
 ### Creating the networks in VirtualBox
 
 **External_WAN:** `Network > NAT Networks > Create`
-- **Name:** `External_WAN`
+- **Name:** External_WAN
 - **IPv4 prefix:** `172.16.10.0/24`
 - **Enable DHCP:** No (static addressing only)
 
