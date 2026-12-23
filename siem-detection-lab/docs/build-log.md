@@ -212,11 +212,7 @@ Suricata runs as an **IDS** (detect and alert, no blocking). One goal of the lab
 
 <img width="1418" height="170" alt="image" src="https://github.com/user-attachments/assets/97332770-da1f-4ded-aedc-8ed69b63d77d" />
 
-> **Gotcha: hardware checksum offloading**
-> Suricata does not inspect packets correctly while checksum offloading is enabled, because virtual NICs hand it packets with checksums not yet calculated, which leads to missed or bogus detections.
-> **Fix:** `System > Advanced > Networking`, tick **Disable hardware checksum offloading**, then reboot.
 
----
 
 ## 5. Wazuh SIEM Installation
 
