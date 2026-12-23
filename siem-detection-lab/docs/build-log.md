@@ -9,13 +9,13 @@ This log covers how I built the lab, the decisions behind each setting, and the 
 
 Two zones, with pfSense sitting between them:
 
-- **External_WAN:** the untrusted internet / attacker network.
-- **Secure_LAN:** the trusted internal corporate network.
+- **External_WAN:** The untrusted internet / attacker network.
+- **Secure_LAN:** The trusted internal corporate network.
 
 pfSense has three roles:
-- **Firewall:** filters traffic between WAN and LAN.
-- **Router:** routes traffic between the two networks.
-- **Suricata IDS:** monitors traffic for suspicious activity.
+- **Firewall:** Filters traffic between WAN and LAN.
+- **Router:** Routes traffic between the two networks.
+- **Suricata IDS:** Monitors traffic for suspicious activity.
 
 <img width="752" height="677" alt="Untitled Diagram" src="https://github.com/user-attachments/assets/3d81e87b-f0d7-4ece-95be-1f1e196bfc58" />
 
