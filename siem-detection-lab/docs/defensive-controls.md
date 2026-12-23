@@ -29,7 +29,9 @@ A domain lockout threshold stops repeated failed logons after a set number of at
 **Wazuh SIEM log collection & correlation**
 Wazuh is the central hub for all logs in the lab. Pulling in firewall, IDS, endpoint, file integrity, and threat intel data. Instead of digging through five separate machines, an analyst gets one place to triage everything.
 
-**Threat Intelligence Enrichment (VirusTotal)**
-When FIM detects a new or changed file, Wazuh automatically submits its hash to VirusTotal and attaches the reputation result to the alert. This chains two controls together. Detection, then enrichment. An analyst gets a verdict on whether a file is known-malicious without manually checking it themselves, speeding up triage.
+**Threat Intelligence Enrichment & Active Response (VirusTotal)**
+When FIM detects a new or changed file, Wazuh submits its hash to VirusTotal and attaches the reputation result to the alert. If the hash is found to be malicious, Wazuh deletes it automatically from the endpoint. This provides detection, enrichment and containment. 
+
+
 
 
