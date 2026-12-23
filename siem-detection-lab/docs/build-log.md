@@ -760,7 +760,7 @@ That's the whole chain working with no analyst involved: file lands, VirusTotal 
 **VM:** Windows Server 2022 ([evaluation ISO](https://www.microsoft.com/en-us/evalcenter/download-windows-server-2022)), 4096 MB RAM, 2 vCPUs, 50 GB disk, static IP `192.168.10.10`.
 
 ### Setup
-1. **Promote to DC:** 'Server Manager > Add Roles > Active Directory Domain Services', then run the promotion wizard.
+1. **Promote to DC:** `Server Manager > Add Roles > Active Directory Domain Services`, then run the promotion wizard.
 2. **DNS forwarder:** in DNS Manager, point the forwarder at pfSense's LAN interface (`192.168.10.1`). The DC answers for the domain, pfSense answers for everything else.
 
 <img width="452.25" height="533.25" alt="image" src="https://github.com/user-attachments/assets/1c9abf76-d0b9-4bd7-a233-6abcff191866" />
@@ -772,14 +772,12 @@ That's the whole chain working with no analyst involved: file lands, VirusTotal 
 ### Account lockout policy (GPO)
 1. Open `gpmc.msc`, right-click **Default Domain Policy** and choose Edit.
 2. Go to `Computer Configuration > Policies > Windows Settings > Security Settings > Account Policies > Account Lockout Policy`.
-3. Set **Account lockout threshold** to `5`.
+3. Set **Account lockout threshold** to 5.
 4. Run `gpupdate /force` on the DC.
 5. **Test:** enter a wrong password 5 times for `Bob` on Windows 11, then check the DC's Security log for Event ID `4740` (account lockout).
 
 <img width="1444" height="931" alt="image" src="https://github.com/user-attachments/assets/f24c9056-cbdd-433c-823f-3b19c20d70eb" />
 
-
----
 
 
 ## 12. Log Correlation in Wazuh: Brute-Force Detection Rule
@@ -801,7 +799,7 @@ Wazuh implements correlation through [rules](https://documentation.wazuh.com/cur
 
 ### Step 1: Identify the base rule
 
-A correlation rule needs the rule ID that detects a *single* failed login. The ID is in the `rule.id` field of the alert in the Wazuh dashboard.
+A correlation rule needs the rule ID that detects a single failed login. The ID is in the `rule.id` field of the alert in the Wazuh dashboard.
 
 I confirmed it by deliberately failing a logon on the Windows 11 machine and checking the dashboard:
 - Wazuh rule **`60122`** fired.
@@ -840,7 +838,7 @@ sudo systemctl restart wazuh-manager
 - `timeframe="60"`: counts them within 60 seconds.
 - `same_field`: requires all five events to come from the same source IP.
 - `level="10"`: gives the correlated alert a much higher severity than the individual failures.
-- `<mitre><id>T1110</id>`: tags the alert with the MITRE ATT&CK technique **Brute Force**, so it shows up under that technique in the dashboard.
+- `T1110`: tags the alert with the MITRE ATT&CK technique **Brute Force**, so it shows up under that technique in the dashboard.
 
 > **Gotcha: `same_srcip` doesn't work for Windows events.**
 > Windows events decoded through `eventchannel` don't populate Wazuh's standard `srcip` field. The source IP lives inside a dynamic field instead (`win.eventdata.ipAddress`), so the rule has to use `same_field` with that path rather than the usual `same_srcip`.
