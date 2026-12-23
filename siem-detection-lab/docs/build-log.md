@@ -98,9 +98,9 @@ Two private RFC 1918 subnets:
 
 <img width="713.25" height="352.5" alt="image" src="https://github.com/user-attachments/assets/f0c3de26-9c5c-40db-a218-ec346edd8a32" />
 
-Attach adapter 1 of pfSense and Kali to `NAT Network` > `External_WAN`.
+Attach adapter 1 of pfSense and Kali to `NAT Network` > External_WAN.
 
-**Secure_LAN:** Internal Networks aren't created separately in VirtualBox. Type `Secure_LAN` into the adapter settings of each LAN VM (pfSense adapter 2, Windows Server, Windows 11, Wazuh) and they join the same virtual switch.
+**Secure_LAN:** Internal Networks aren't created separately in VirtualBox. Type Secure_LAN into the adapter settings of each LAN VM (pfSense adapter 2, Windows Server, Windows 11, Wazuh) and they join the same virtual switch.
 
 <!-- Removed as noise (adapter settings screenshots, restore if wanted):
 <img width="696" height="411" alt="image" src="https://github.com/user-attachments/assets/c05bad67-489e-42d1-bba1-9afa67f8abe0" />
@@ -112,7 +112,7 @@ Attach adapter 1 of pfSense and Kali to `NAT Network` > `External_WAN`.
 ## 2. pfSense Installation
 
 1. Download the pfSense installer (`.iso.gz`) from the [official download page](https://pfsense.org/download/).
-2. Extract it on Linux:
+2. Extract it:
    ```bash
    gzip -d netgate-installer-v1.2-RELEASE-amd64.iso.gz
    ```
@@ -121,7 +121,7 @@ Attach adapter 1 of pfSense and Kali to `NAT Network` > `External_WAN`.
 
 | Setting | Value |
 | :--- | :--- |
-| Name | `pfSense` |
+| Name | pfSense |
 | OS / Distribution / Version | BSD / FreeBSD / FreeBSD (64-bit) |
 | RAM | 2048 MB |
 | CPUs | 2 |
@@ -136,8 +136,8 @@ Attach adapter 1 of pfSense and Kali to `NAT Network` > `External_WAN`.
 **Installer choices** (accept the licence, then Install pfSense)
 
 - **Interface assignment:** check the MAC addresses under VM Settings > Network first, so you assign the right adapter to the right role.
-  - WAN = `em0` (the `External_WAN` adapter)
-  - LAN = `em1` (the `Secure_LAN` adapter)
+  - WAN = `em0` (the External_WAN adapter)
+  - LAN = `em1` (the Secure_LAN adapter)
 - **WAN configuration:** static, `172.16.10.2/24`, gateway `172.16.10.1`, DNS `8.8.8.8`, local resolver off (use the remote DNS server, not pfSense's own).
 - **Edition:** Community Edition (free).
 - **Filesystem:** ZFS (GPT), Stripe (no redundancy needed in a lab), target disk `da0`.
@@ -179,7 +179,7 @@ I used VirtualBox's unattended install to skip the setup screens (username `admi
 -->
 
 **After install**
-- Shut down, attach adapter 1 to Internal Network `Secure_LAN`, and remove the installer ISO from `Controller: SATA`.
+- Shut down, attach adapter 1 to Internal Network Secure_LAN, and remove the installer ISO from `Controller: SATA`.
 - Set a static IP under `Settings > Network & Internet > Ethernet > IP assignment`:
   - IP `192.168.10.20`, mask `255.255.255.0`, gateway `192.168.10.1`
   - DNS `192.168.10.1` (pfSense, because there is no DC yet. This changes to the DC's IP before the domain join.)
@@ -231,7 +231,7 @@ I used Wazuh's pre-built [VM image (OVA)](https://documentation.wazuh.com/curren
 
 1. Import via `File > Import Appliance` (no settings need changing).
 2. **Graphics controller:** set to `VMSVGA` (Settings > Display > Expert mode). Wazuh recommends this to avoid freezes.
-3. **Network:** enable adapter 1, attach to Internal Network `Secure_LAN`.
+3. **Network:** enable adapter 1, attach to Internal Network Secure_LAN.
 4. Start the VM and log in with the default credentials (`wazuh-user` / `wazuh`).
 
 **Set a static IP** in `/etc/systemd/network/20-eth0.network`:
@@ -957,7 +957,7 @@ Wazuh raised alerts for:
    7z x kali-linux-2026.2-virtualbox-amd64.7z
    ```
 3. Add the `.vbox` file to VirtualBox via `Machine > Add` ⚠️ (your original said "Open"; check the menu name in your version).
-4. Enable adapter 1 and attach it to `NAT Network` > `External_WAN`.
+4. Enable adapter 1 and attach it to `NAT Network` > External_WAN.
 5. Set a static IP inside the OS, per the addressing plan:
    - IP `172.16.10.10/24`
    - Gateway `172.16.10.1`
