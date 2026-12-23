@@ -49,10 +49,10 @@ See [Defensive Controls](docs/defensive-controls.md) for more details.
 * File Integrity Monitoring (FIM)
 * Account lockout policy (Active Directory)
 
-**Detection & Response**
+**Detection & Active Response**
 
 * Wazuh SIEM log collection & correlation.
-* Threat intelligence enrichment (VirusTotal)
+* Threat intelligence enrichment & active response (VirusTotal)
 
 
 ## Simulation #1: Hydra Brute Force
