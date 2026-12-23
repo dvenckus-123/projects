@@ -43,7 +43,7 @@ To effectively monitor and analyse security events, the detection lab uses a cen
 | Wazuh | SIEM | 4.14.10 |
 | Windows Server 2022 | Domain controller | 21H2 |
 | Windows 11 Pro | Endpoint | 26H2 |
-| Kali Linux | Attacker | 2024.x |
+| Kali Linux | Attacker | 2026.3 |
 
 
 
