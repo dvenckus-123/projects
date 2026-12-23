@@ -807,7 +807,7 @@ I confirmed it by deliberately failing a logon on the Windows 11 machine and che
 
 <img width="1819" height="244" alt="image" src="https://github.com/user-attachments/assets/8f836c60-4087-416f-b48c-4799158835fc" />
 
-### Step 2: Write the correlation rule
+### Step 2: Add the correlation rule
 
 Add this to `/var/ossec/etc/rules/local_rules.xml` on the Wazuh manager (the same file as the Suricata rule, with its own unique ID in the custom range):
 
@@ -840,28 +840,22 @@ sudo systemctl restart wazuh-manager
 - `level="10"`: gives the correlated alert a much higher severity than the individual failures.
 - `T1110`: tags the alert with the MITRE ATT&CK technique **Brute Force**, so it shows up under that technique in the dashboard.
 
-> **Gotcha: `same_srcip` doesn't work for Windows events.**
-> Windows events decoded through `eventchannel` don't populate Wazuh's standard `srcip` field. The source IP lives inside a dynamic field instead (`win.eventdata.ipAddress`), so the rule has to use `same_field` with that path rather than the usual `same_srcip`.
-
-> ⚠️ **Check:** what value did `win.eventdata.ipAddress` hold in your test? For logons typed at the console, Windows often records `-` or a loopback address rather than a real IP, which means the rule is grouping on that placeholder. It still fires in this test, but it matters once the failed logons come over the network (the Hydra test from Kali, where it should hold the attacker's IP). Worth noting what you saw.
 
 ### Step 3: Validate the rule
 
 Generate a real brute-force pattern: fail a Windows logon **5 times in under 60 seconds** with the wrong password. Then check the Wazuh dashboard for both:
-- the five individual `60122` alerts, and
-- the new correlated `100100` alert alongside them.
+- The five individual `60122` alerts, and
+- The new correlated `100100` alert alongside them.
 
 **Result:** rule `100100` (level 10) fired right after the 5th failed logon (event ID 4625), with `mitre.id` showing `T1110` (Brute Force).
 
 <img width="1877" height="444" alt="image" src="https://github.com/user-attachments/assets/44ec3d52-be25-4e26-bdbb-085d8e6a52c3" />
 
 
----
-
 
 ## 13. Sysmon on Windows 11
 
-Sysmon stays resident across reboots and logs detailed system activity to the Windows event log: process creation, network connections, file creation time changes, and more.
+Sysmon stays resident across reboots and logs detailed system activity to the Windows event log: process creation with real context, network connections tied to a process and more.
 
 **Config choice:** raw Sysmon output is mostly noise, so I use the [SwiftOnSecurity `sysmonconfig-export.xml`](https://github.com/SwiftOnSecurity/sysmon-config) rulebook, which defines what to log and what to exclude.
 
