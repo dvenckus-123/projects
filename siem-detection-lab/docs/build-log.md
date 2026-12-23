@@ -774,7 +774,7 @@ That's the whole chain working with no analyst involved: file lands, VirusTotal 
 2. Go to `Computer Configuration > Policies > Windows Settings > Security Settings > Account Policies > Account Lockout Policy`.
 3. Set **Account lockout threshold** to `5`.
 4. Run `gpupdate /force` on the DC.
-5. **Test:** enter a wrong password 5 times for 'Bob' on Windows 11, then check the DC's Security log for Event ID `4740` (account lockout).
+5. **Test:** enter a wrong password 5 times for `Bob` on Windows 11, then check the DC's Security log for Event ID `4740` (account lockout).
 
 <img width="1444" height="931" alt="image" src="https://github.com/user-attachments/assets/f24c9056-cbdd-433c-823f-3b19c20d70eb" />
 
