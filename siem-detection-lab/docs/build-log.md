@@ -17,7 +17,7 @@ pfSense has three roles:
 - **Router:** Routes traffic between the two networks.
 - **Suricata IDS:** Monitors traffic for suspicious activity.
 
-<img width="752" height="677" alt="Untitled Diagram" src="https://github.com/user-attachments/assets/3d81e87b-f0d7-4ece-95be-1f1e196bfc58" />
+<img width="752" height="677" alt="Untitled Diagram (4)" src="https://github.com/user-attachments/assets/b8222edc-a4e4-4fb1-8c7d-91fe158801bf" />
 
 
 ### VirtualBox networking modes
