@@ -5,7 +5,7 @@ Hello, welcome to my SIEM detection lab.
 This project demonstrates configuration, threat simulation and detection of different SOC tools.
 
 ## Lab Architecture
-- **pfSense + Suricata**: Firewall, IDS & IPS.
+- **pfSense + Suricata**: Firewall & IDS.
 - **Wazuh**: Log analysis & correlation.
 - **Windows Server Domain Controller**: Users, computers, security policies. Sysmon and Wazuh agent.
 - **Windows 11 workstation**: Domain-joined workstation. Sysmon and Wazuh agent.
