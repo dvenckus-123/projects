@@ -61,10 +61,6 @@ See [Simulation: Hydra Brute Force](docs/simulation-hydra.md) for more details.
 **Summary**:
 - Command & target.
 -  Authentication failures, password spraying, and credential stuffing against SSH, RDP, and web portals are the most frequent alerts an L1/L2 analyst investigates.
-
-### Detection Results
-
-**Summary**:
 - Screenshots/investigations.
 - include mitre tactic and techniques somewhere here
 - alert → pivot → timeline → conclusion (represents the core chronological stages of investigating a potential security threat.)
@@ -78,26 +74,11 @@ See [Simulation: Malware Infection](docs/simulation-malware.md) for more details
 - EICAR file
 - testmyids?
 - Automated hash lookups and enrichment via threat intelligence feeds are standard SOC analyst workflows for triaging suspicious file drops.
-
-### Detection Results
-
-**Summary**:
 - Wazuh deletes files automatically that are flagged malicious by VirusTotal. Automated defence chain.
 - alert, pivot, timeline, and conclusion (include mitre tactic and techniques somewhere here)
 
 
-## Simulation #3: Execution of malicious commands?
-See x for more details. [Monitoring execution of malicious commands](https://documentation.wazuh.com/current/proof-of-concept-guide/audit-commands-run-by-user.html)
-
-**Summary**:
-- x
-
-### Detection Results
-
-**Summary**:
-- dsf
-
-<br><br><br><br><br><br>
+<br>
 
 ## Lessons Learned
 See [Lessons Learned](docs/lessons-learned.md) for more details.
