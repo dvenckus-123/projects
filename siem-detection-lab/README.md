@@ -69,9 +69,8 @@ See [Defensive Controls](docs/defensive-controls.md) for more details.
 
 **Detection & Response**
 
-* SIEM / log correlation (Wazuh) (research correlation in wazuh)
+* Wazuh SIEM & log correlation.
 * Threat intelligence enrichment (VirusTotal)
-* Configure active response in Wazuh to auto delete malware
 
 
 ## Simulation #1: Hydra Brute Force
