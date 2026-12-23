@@ -1,1 +1,1 @@
-SIEM Detection Lab [link](projects/siem-detection-lab)
+SIEM Detection Lab [link](projects/siem-detection-lab/README.md)
