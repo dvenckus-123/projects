@@ -1,15 +1,9 @@
 # SIEM Detection Lab: Build Log
 
-This log covers how I built the lab, the decisions behind each setting, and the problems I hit along the way. Problems and workarounds are marked **Gotcha**.
+This log covers how I built the lab, the decisions behind each setting, and the problems I hit along the way.
 
-**Stack:** VirtualBox, pfSense (firewall, router, Suricata), Wazuh SIEM, Windows 11 endpoint, Windows Server 2022 Domain Controller, Kali Linux (attacker, added later).
+**Stack:** VirtualBox, pfSense, Wazuh SIEM, Windows 11 endpoint, Windows Server 2022 Domain Controller, Kali Linux (attacker).
 
-> **Legend for notes to self (delete before publishing):**
-> 📸 = screenshot worth adding
-> ✏️ = detail I should fill in
-> ⚠️ = check this is accurate
-
----
 
 ## 1. Network Design
 
