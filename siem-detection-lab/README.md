@@ -20,7 +20,7 @@ This project demonstrates configuration, threat simulation and detection of diff
 
 
 ## Telemetry Data Flow Matrix
-To effectively monitor and analyse security events, the detection lab uses a centralized logging pipeline. The matrix below outlines how telemetry moves from generation to ingestion:
+To effectively monitor and analyse security events, the detection lab uses a centralised logging and enrichment pipeline. The matrix below outlines how telemetry moves from generation to ingestion and threat intelligence enrichment:
 
 
 | **Telemetry Type** | **Data Generation (The Sources)** | **Collection & Shipping (The Transport)** | **Ingestion & Analysis (The Destination)** |
