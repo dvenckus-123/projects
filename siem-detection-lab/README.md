@@ -8,8 +8,8 @@ This project demonstrates configuration, threat simulation and detection of diff
 - **pfSense**: Perimeter firewall (Layer 3-4).
 - **Suricata:** IDS (Layer 3–7).
 - **Wazuh Server**: SIEM for log collection & correlation.
-- **Windows Server**: Domain Controller.
-- **Windows 11 endpoint**: Domain joined workstation.
+- **Windows Server**: Domain Controller for Active Directory, DNS & Group Policy.
+- **Windows 11 endpoint**: Domain joined workstation as the victim machine. 
 - **Kali Linux**: Attack machine used to simulate threats.
 - **VirtualBox**: Virtual infrastructure.
 
