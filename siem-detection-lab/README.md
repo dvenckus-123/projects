@@ -64,12 +64,9 @@ See [Defensive Controls](docs/defensive-controls.md) for more details.
 See [Simulation: Hydra Brute Force](docs/simulation-hydra.md) for more details. 
 
 **Summary**:
-- Command & target.
--  Authentication failures, password spraying, and credential stuffing against SSH, RDP, and web portals are the most frequent alerts an L1/L2 analyst investigates.
-- Screenshots/investigations.
-- include mitre tactic and techniques somewhere here
-- alert → pivot → timeline → conclusion (represents the core chronological stages of investigating a potential security threat.)
-- attacker-side output (Hydra's log) and the defender-side telemetry (Suricata, Wazuh, AD)
+- Attacker side output and the defender side telemetry.
+- Full investigation of security threat (Alert → pivot → timeline → conclusion)
+
 
 
 ## Simulation #2: Malware Infection
