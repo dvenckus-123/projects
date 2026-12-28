@@ -7,7 +7,8 @@ This project demonstrates configuration, threat simulation and detection of diff
 ## Lab Architecture
 - **pfSense**: Perimeter firewall (Layer 3-4).
 - **Suricata:** IDS (Layer 3–7).
-- **Wazuh Server**: SIEM for log collection & correlation.
+- **Wazuh Server**: SIEM for log collection, correlation & File Integrity Monitoring (FIM).
+- **VirusTotal**: Alert enrichment via API.
 - **Windows Server**: Domain Controller for Active Directory, DNS & Group Policy.
 - **Windows 11 endpoint**: Domain joined workstation as the victim machine. 
 - **Kali Linux**: Attack machine used to simulate threats.
