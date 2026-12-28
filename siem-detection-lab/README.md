@@ -64,8 +64,9 @@ See [Defensive Controls](docs/defensive-controls.md) for more details.
 See [Simulation: Hydra Brute Force](docs/simulation-hydra.md) for more details. 
 
 **Summary**:
-- Attacker side output and the defender side telemetry.
 - Full investigation of security threat (Alert → pivot → timeline → conclusion)
+- Attacker side output and the defender side telemetry.
+- MITRE ATT&CK mapping.
 
 
 
