@@ -59,7 +59,7 @@ The first Suricata alert shows the incoming flood of connections attempts (indic
 
 **"Logon Failure - Unknown user or bad password"**
 * **Fired 4 times**
-* Failed login attempt (Windows event ID 4625)
+* Failed login attempt (Windows event ID `4625`)
 * Threshold metrics: Fires when an incorrect username or password is entered
 * Wazuh Severity level: 5
 * Rule ID 60122 
@@ -70,7 +70,7 @@ The first Suricata alert shows the incoming flood of connections attempts (indic
 **"Possible brute-force attack: 5 failed Windows logons from the same source IP within 60 seconds"**
 * **Fired once**
 * Custom correlation rule built in [section 12](https://github.com/dvenckus-123/projects/blob/main/siem-detection-lab/docs/build-log.md#12-log-correlation-in-wazuh-brute-force-detection-rule).
-* Threshold metrics: Fires when ID 4625 is logged 5 times within 60 seconds (4× rule 60122 + the 5th triggering rule 100100)
+* Threshold metrics: Fires when ID `4625` is logged 5 times within 60 seconds (4× rule 60122 + the 5th triggering rule 100100)
 * Wazuh Severity level: 10
 * Rule ID 100100
 * Data source: Windows security logs (Wazuh agent)
@@ -92,7 +92,7 @@ Using alert artifacts to query the logs for what else happened before, during an
 <br>
 * **Pivot on source IP:** 5 login attempts on account `bob` @ 15:28 - 15:29. No other hosts/accounts were touched by offending IP `172.16.10.10`. Single account being hit suggests a brute force. 
 * **Pivot on target account(s):** Focusing on victim account `bob`, the data suggests there were:
-  * No login attempts (4625) from other IP addresses (distributed attack).
+  * No login attempts (`4625`) from other IP addresses (distributed attack).
   * No successful logins (4624).
   * No account lockout (4740) events on endpoint. Event 4740 confirmed on Domain Controller DC1 @ 15:29:58 (DC1 not monitored in Wazuh).
 * **Pivot on destination host:** Focusing on machine `PC1`.lab.local, the data suggests:
@@ -110,7 +110,7 @@ All times are Nov 26, 2026, in UTC.
 | Time | Event | Source | Significance |
 |---|---|---|---|
 | 15:28:55.831 | **First** "ET INFO RDP - Response To External Host" (SID 2001330). Fired 54 times in total. | Suricata (pfSense) | First sighting of the attacker's traffic. `PC1` answers `172.16.10.10` on 3389, confirming the port is open and reachable. |
-| 15:28:56.811 | Logon failure #1: `bob` (4625, rule 60122) | Windows Security log (Wazuh agent) | **Attack start** |
+| 15:28:56.811 | Logon failure #1: `bob` (`4625`, rule 60122) | Windows Security log (Wazuh agent) | **Attack start** |
 | 15:28:56.813 | Logon failure #2: `bob` | Windows Security log | Automated attempts, roughly 2 ms apart |
 | 15:28:56.815 | Logon failure #3: `bob` | Windows Security log | |
 | 15:28:59.134 | Logon failure #4: `bob` | Windows Security log | Second burst after a 2.3 sec pause |
@@ -125,7 +125,7 @@ All times are Nov 26, 2026, in UTC.
 
 #### 4. Conclusion (Assessment & Remediation)
 
-* **Verdict:** Benign true positive. The alerts correctly identified real brute-force behaviour. The source IP matched the red team range in asset inventory. Attempted/Blocked. 5 failed logons (4625), no successful logon (4624), no post-exploitation. Lockout (4740) stopped the attack. 
+* **Verdict:** Benign true positive. The alerts correctly identified real brute-force behaviour. The source IP matched the red team range in asset inventory. Attempted/Blocked. 5 failed logons (`4625`), no successful logon (4624), no post-exploitation. Lockout (4740) stopped the attack. 
 * **Root cause and impact:** RDP (3389) port on PC1 was reachable from 172.16.10.10. Suricata IDS alert "Response To External Host" prove the port was open and answering. NAT port-forward rule on pfSense WAN interface allowed it. No impact, only account `bob` was targeted. Only `PC1` was involved. No other hosts or accounts were touched. The lockout threshold worked as a control.  
 * **ATT&CK mapping:**
   * T1110.001 (Brute Force: Password Guessing)
@@ -159,12 +159,12 @@ If this wasn't a simulation by the red team:
   * Implement a VPN on pfSense such as WireGuard so the public internet can no longer see or reach the 3389 port at all. With WireGuard a connection is rejected immediately unless the device has a valid private key. Bots cannot even attempt a Windows username/password guess.
   * Onboard DC1 to Wazuh to see 4740 lockout alerts.
   * Tune Suricata SID 2001330 rule to reduce noise. 54 alerts logged for a 3 second brute-force is way too many. 
-  * Add a correlation rule linking Suricata scan alert SID 2001972 and 4625 events from the same source IP. Increase severity of that rule.
+  * Add a correlation rule linking Suricata scan alert SID 2001972 and `4625` events from the same source IP. Increase severity of that rule.
 
 
 * **Response metrics:**
 
-  * Time to detect: About 2.3 sec. (first 4625 logon failure to rule 100100 possible brute-force)
+  * Time to detect: About 2.3 sec. (first `4625` logon failure to rule 100100 possible brute-force)
   * Time to contain: Less than 1 sec. (rule 100100 possible brute-force to 4740 lockout on DC1)
 
 
