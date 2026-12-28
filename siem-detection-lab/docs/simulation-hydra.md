@@ -79,7 +79,7 @@ The first Suricata alert shows the incoming flood of connections attempts (indic
 
 **Initial indicators**
 * **Source IP:** `172.16.10.10`  
-* **Destination host:** `PC1`.lab.local, 192.168.10.20 (Windows 11 endpoint)  
+* **Destination host:** PC1.lab.local, 192.168.10.20 (Windows 11 endpoint)  
 * **Targeted username(s):** `bob`  
 * **Protocol/port:** RDP/3389  
 
@@ -95,7 +95,7 @@ Using alert artifacts to query the logs for what else happened before, during an
   * No login attempts (4625) from other IP addresses (distributed attack).
   * No successful logins (4624).
   * No account lockout (4740) events on endpoint. Event 4740 confirmed on Domain Controller DC1 @ 15:29:58 (DC1 not monitored in Wazuh).
-* **Pivot on destination host:** Focusing on machine `PC1`.lab.local, the data suggests:
+* **Pivot on destination host:** Focusing on machine PC1.lab.local, the data suggests:
    * 5 login failures from same offending IP `172.16.10.10`.
 * **Success validation:** N/A. Failures only. Attack blocked by reaching the lockout threshold
 * **Post-exploitation check:** N/A
@@ -109,7 +109,7 @@ All times are Nov 26, 2026, in UTC.
 
 | Time | Event | Source | Significance |
 |---|---|---|---|
-| 15:28:55.831 | **First** "ET INFO RDP - Response To External Host" (SID 2001330). Fired 54 times in total. | Suricata (pfSense) | First sighting of the attacker's traffic. `PC1` answers `172.16.10.10` on 3389, confirming the port is open and reachable. |
+| 15:28:55.831 | **First** "ET INFO RDP - Response To External Host" (SID 2001330). Fired 54 times in total. | Suricata (pfSense) | First sighting of the attacker's traffic. PC1 answers `172.16.10.10` on 3389, confirming the port is open and reachable. |
 | 15:28:56.811 | Logon failure #1: `bob` (4625, rule 60122) | Windows Security log (Wazuh agent) | **Attack start** |
 | 15:28:56.813 | Logon failure #2: `bob` | Windows Security log | Automated attempts, roughly 2 ms apart |
 | 15:28:56.815 | Logon failure #3: `bob` | Windows Security log | |
@@ -126,7 +126,7 @@ All times are Nov 26, 2026, in UTC.
 #### 4. Conclusion (Assessment & Remediation)
 
 * **Verdict:** Benign true positive. The alerts correctly identified real brute-force behaviour. The source IP matched the red team range in asset inventory. Attempted/Blocked. 5 failed logons (4625), no successful logon (4624), no post-exploitation. Lockout (4740) stopped the attack. 
-* **Root cause and impact:** RDP (3389) port on PC1 was reachable from 172.16.10.10. Suricata IDS alert "Response To External Host" prove the port was open and answering. NAT port-forward rule on pfSense WAN interface allowed it. No impact, only account `bob` was targeted. Only `PC1` was involved. No other hosts or accounts were touched. The lockout threshold worked as a control.  
+* **Root cause and impact:** RDP (3389) port on PC1 was reachable from 172.16.10.10. Suricata IDS alert "Response To External Host" prove the port was open and answering. NAT port-forward rule on pfSense WAN interface allowed it. No impact, only account `bob` was targeted. Only PC1 was involved. No other hosts or accounts were touched. The lockout threshold worked as a control.  
 * **ATT&CK mapping:**
   * T1110.001 (Brute Force: Password Guessing)
   * T1021.001 (Remote Services: Remote Desktop Protocol)
