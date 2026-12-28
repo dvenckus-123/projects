@@ -98,7 +98,7 @@ Using alert artifacts to query the logs for what else happened before, during an
   * No login attempts (4625) from other IP addresses (distributed attack).
   * No successful logins (4624).
   * No account lockout (4740) events on Windows 11 endpoint PC1. Event 4740 confirmed on Domain Controller DC1 @ 15:29:58 (DC1 not monitored in Wazuh).
-* **Pivot on destination host:** Focusing on machine PC1.lab.local, the data suggests:
+* **Pivot on destination host:** Focusing on machine PC1, the data suggests:
    * 5 login failures from same offending IP `172.16.10.10`.
 * **Success validation:** N/A. Failures only. Attack blocked by reaching the lockout threshold
 * **Post-exploitation check:** N/A
