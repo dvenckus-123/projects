@@ -119,7 +119,7 @@ All times are Nov 26, 2026, in UTC.
 | 15:28:56.815 | Logon failure #3: `bob` | Windows Security log (Wazuh agent) | |
 | 15:28:59.134 | Logon failure #4: `bob` | Windows Security log (Wazuh agent) | Second burst after a 2.3 sec pause |
 | 15:28:59.136 | Logon failure #5: `bob`. **Custom rule 100100 fires** ("Possible brute-force attack: 5 failed logons within 60 s"), severity 10 | Wazuh correlation rule | **Detection** (about 2.3 sec after first failure) |
-| 15:29:00.855 | **First** "ET SCAN Behavioral Unusually fast Terminal Server Traffic" (SID 2001972), severity 7. Fired once. | Suricata (pfSense) | The scan rule needs 20 SYNs, this confirms flood of connection attempts. |
+| 15:29:00.855 | **First** "ET SCAN Behavioral Unusually fast Terminal Server Traffic" (SID 2001972), severity 7. Fired once. | Suricata IDS (Syslog) | The scan rule needs 20 SYNs, this confirms flood of connection attempts. |
 | 15:29:58 | Account lockout (4740) for `bob` | DC1 (not monitored in Wazuh) | **Containment.** The lockout threshold stopped the attack. (About 1 sec after the last failure) |
 | 15:31:10.584 | **Last** "RDP - Response To External Host" alert | Suricata IDS (Syslog) | Last observed activity from `172.16.10.10` |
 
