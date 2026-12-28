@@ -182,6 +182,8 @@ If this wasn't a simulation by the red team:
 <img width="311" height="406.5" alt="image" src="https://github.com/user-attachments/assets/5a8919c2-0196-47f8-8753-ae1e2cb7d839" />
 <img width="1431" height="307" alt="image" src="https://github.com/user-attachments/assets/05a878c0-c23a-45e1-ac6b-85a8a7528bf6" />
 <img width="1625" height="346" alt="image" src="https://github.com/user-attachments/assets/282f2493-e6d6-45d1-a19e-d4f64304f129" />
+<img width="944" height="830" alt="image" src="https://github.com/user-attachments/assets/7ad12d74-6204-417f-ba63-513a905bd579" />
+
 
 
 
