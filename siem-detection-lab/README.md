@@ -5,9 +5,9 @@ Hello, welcome to my SIEM detection lab.
 This project demonstrates configuration, threat simulation and detection of different SOC tools.
 
 ## Lab Architecture
-- **pfSense**: Perimeter firewall (Layer 3-4)
-- **Suricata:** IDS (Layer 3–7)
-- **Wazuh Server**: SIEM. Collects & correlates logs.
+- **pfSense**: Perimeter firewall (Layer 3-4).
+- **Suricata:** IDS (Layer 3–7).
+- **Wazuh Server**: SIEM for log collection & correlation.
 - **Windows Server**: Domain Controller.
 - **Windows 11 endpoint**: Domain joined workstation.
 - **Kali Linux**: Attack machine used to simulate threats.
