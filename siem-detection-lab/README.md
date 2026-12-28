@@ -16,7 +16,7 @@ This project demonstrates configuration, threat simulation and detection of diff
 
 
 
-<img width="1050" height="599" alt="Untitled Diagram-Copy of Page-2 drawio" src="https://github.com/user-attachments/assets/c042bdf5-d3b1-4ac5-9fa3-8748c1c13d7b" />
+<img width="1048" height="599" alt="Untitled Diagram-Copy of Page-2 drawio (1)" src="https://github.com/user-attachments/assets/fd0f272e-03e9-42c4-8d32-ead9a3a6ab00" />
 
 
 
