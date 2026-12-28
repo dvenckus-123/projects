@@ -81,7 +81,7 @@ The first Suricata alert shows the incoming flood of connections attempts (indic
 <br>
 
 **Initial indicators**
-* **Source IP:** `172.16.10.10` (Kali's IP)
+* **Source IP:** ``172.16.10.10`` (Kali's IP)
 * **Destination host:** `PC1`.lab.local, `192.168.10.20` (Windows 11 endpoint)  
 * **Targeted username(s):** `bob`  
 * **Protocol/port:** RDP/3389  
@@ -93,17 +93,17 @@ The first Suricata alert shows the incoming flood of connections attempts (indic
 #### 2. Pivot (Expending the Scope)
 Using alert artifacts to query the logs for what else happened before, during and after.
 <br>
-* **Pivot on source IP:** 5 login attempts on account `bob` @ 15:28 - 15:29. No other hosts/accounts were touched by offending IP `172.16.10.10`. Single account being hit suggests a brute force. 
+* **Pivot on source IP:** 5 login attempts on account `bob` @ 15:28 - 15:29. No other hosts/accounts were touched by offending IP ``172.16.10.10``. Single account being hit suggests a brute force. 
 * **Pivot on target account `bob`:** The data suggests there were:
   * No login attempts (4625) from other IP addresses.
   * No successful logins (4624).
 * **Pivot on destination host `PC1`:** The data suggests:
-   * 5 login failures from same offending IP `172.16.10.10`.
+   * 5 login failures from same offending IP ``172.16.10.10``.
    * No successful logins (4624).
    * No account lockout (4740) events on `PC1`. Event 4740 confirmed on Domain Controller DC1 @ 15:29:58 (DC1 not monitored in Wazuh).
 * **Success validation:** N/A. Failures only. Attack blocked by reaching the lockout threshold
 * **Post-exploitation check:** N/A
-* **Threat intel enrichment:** N/A. Private IPs cant be enriched. Asset inventory checks confirm IP `172.16.10.10` belongs to red team range.
+* **Threat intel enrichment:** N/A. Private IPs cant be enriched. Asset inventory checks confirm IP ``172.16.10.10`` belongs to red team range.
 
 <br>
 
@@ -113,7 +113,7 @@ All times are Nov 26, 2026, in UTC.
 
 | Time | Event | Source | Significance |
 |---|---|---|---|
-| 15:28:55.831 | **First** "ET INFO RDP - Response To External Host" (SID 2001330). Fired 54 times in total. | Suricata IDS (Syslog) | First sighting of the attacker's traffic. `PC1` answers `172.16.10.10` on 3389, confirming the port is open and reachable. |
+| 15:28:55.831 | **First** "ET INFO RDP - Response To External Host" (SID 2001330). Fired 54 times in total. | Suricata IDS (Syslog) | First sighting of the attacker's traffic. `PC1` answers ``172.16.10.10`` on 3389, confirming the port is open and reachable. |
 | 15:28:56.811 | Logon failure #1: `bob` (4625, rule 60122) | Windows Security log (Wazuh agent) | **Attack start** |
 | 15:28:56.813 | Logon failure #2: `bob` | Windows Security log (Wazuh agent) | Automated attempts, roughly 2 ms apart |
 | 15:28:56.815 | Logon failure #3: `bob` | Windows Security log (Wazuh agent) | |
@@ -121,7 +121,7 @@ All times are Nov 26, 2026, in UTC.
 | 15:28:59.136 | Logon failure #5: `bob`. **Custom rule 100100 fires** ("Possible brute-force attack: 5 failed logons within 60 s"), severity 10 | Wazuh correlation rule | **Detection** (about 2.3 sec after first failure) |
 | 15:29:00.855 | **First** "ET SCAN Behavioral Unusually fast Terminal Server Traffic" (SID 2001972), severity 7. Fired once. | Suricata IDS (Syslog) | The scan rule needs 20 SYNs, this confirms flood of connection attempts. |
 | 15:29:58 | Account lockout (4740) for `bob` | DC1 (not monitored in Wazuh) | **Containment.** The lockout threshold stopped the attack. (About 1 sec after the last failure) |
-| 15:31:10.584 | **Last** "RDP - Response To External Host" alert | Suricata IDS (Syslog) | Last observed activity from `172.16.10.10` |
+| 15:31:10.584 | **Last** "RDP - Response To External Host" alert | Suricata IDS (Syslog) | Last observed activity from ``172.16.10.10`` |
 
 **Result:** 5 failed logons, 0 successful logons (no 4624), no post-exploitation. Attack blocked by account lockout. Source IP confirmed as the red team range via asset inventory.
 
@@ -129,8 +129,8 @@ All times are Nov 26, 2026, in UTC.
 
 #### 4. Conclusion (Assessment & Remediation)
 
-* **Verdict:** Benign true positive. The alerts correctly identified real brute-force behaviour. The source IP matched the red team range in asset inventory. Attempted/Blocked. 5 failed logons (4625), no successful logon (4624), no post-exploitation. Lockout (4740) stopped the attack. 
-* **Root cause and impact:** RDP (3389) port on `PC1` was reachable from 172.16.10.10. Suricata IDS alert "Response To External Host" prove the port was open and answering. NAT port-forward rule on pfSense WAN interface allowed it. No impact, only account `bob` was targeted. Only `PC1` was involved. No other hosts or accounts were touched. The lockout threshold worked as a control.  
+* **Verdict:** Benign true positive. The alerts correctly identified real brute-force behaviour. The source IP matched the red team range in asset inventory. Attempted & Blocked. 5 failed logons (4625), no successful logon (4624), no post-exploitation. Lockout (4740) stopped the attack. 
+* **Root cause and impact:** RDP (3389) port on `PC1` was reachable from `172.16.10.10`. Suricata IDS alert "Response To External Host" prove the port was open and answering. NAT port-forward rule on pfSense WAN interface allowed it. No impact, only account `bob` was targeted. Only `PC1` was involved. No other hosts or accounts were touched. The lockout threshold worked as a control.  
 * **ATT&CK mapping:**
   * T1110.001 (Brute Force: Password Guessing)
   * T1021.001 (Remote Services: Remote Desktop Protocol)
@@ -156,7 +156,7 @@ All times are Nov 26, 2026, in UTC.
 
 If this wasn't a simulation by the red team:
 * **Immediate:**
-  * Block source IP `172.16.10.10` at the perimeter firewall.
+  * Block source IP ``172.16.10.10`` at the perimeter firewall.
   * Reset password for user account `bob` before unlocking.
   * Delete NAT port forward rule for 3389 on pfSense WAN interface.
 * **Long-term:**
