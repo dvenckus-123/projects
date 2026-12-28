@@ -4,6 +4,9 @@
 
 **Attack Path:** Kali > pfSense WAN > NAT port forward > PC1. Full details about this decision in [section 14](https://github.com/dvenckus-123/projects/blob/main/siem-detection-lab/docs/build-log.md#14-kali-linux-attacker-machine)
 
+<br>
+
+
 ### Setup
 
 Wordlist: the first 100 passwords from the RockYou breach list, which ships with Kali.
