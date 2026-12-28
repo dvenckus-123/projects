@@ -14,8 +14,9 @@ This project demonstrates configuration, threat simulation and detection of diff
 - **Kali Linux**: Attack machine used to simulate threats.
 - **VirtualBox**: Virtual infrastructure.
 
+<img width="1110" height="547" alt="Untitled Diagram-Page-2 drawio" src="https://github.com/user-attachments/assets/b0a05b3a-fe6e-4ab3-86a7-3878c8db300a" />
 
-Diagram here
+
 
 ## Telemetry Data Flow Matrix
 To effectively monitor and analyse security events, the detection lab uses a centralized logging pipeline. The matrix below outlines how telemetry moves from generation to ingestion:
