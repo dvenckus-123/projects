@@ -178,48 +178,55 @@ If this wasn't a simulation by the red team:
 <img width="2519" height="944" alt="image" src="https://github.com/user-attachments/assets/947eeb31-e111-4ed1-9858-33921dcd04fd" />
 <br>
 Wazuh dashboard screenshot #1
+  
 <br>
 
 <img width="2522" height="826" alt="image" src="https://github.com/user-attachments/assets/be70be8b-4bc8-4b72-8433-92de4a892178" />
 <br>
 Wazuh dashboard screenshot #2
+  
 <br>
 
 
 <img width="2518" height="829" alt="image" src="https://github.com/user-attachments/assets/eaf1e502-b35d-48b1-8b14-3680aaba3ad9" />
 <br>
 Wazuh dashboard screenshot #3
-
+  
 <br>
 
 
 <img width="2522" height="826" alt="image" src="https://github.com/user-attachments/assets/559ed13c-1a54-471d-a5a6-119e82b4b3b3" />
 <br>
 Wazuh dashboard screenshot #4
+  
 <br>
 
 
 <img width="311" height="406.5" alt="image" src="https://github.com/user-attachments/assets/5a8919c2-0196-47f8-8753-ae1e2cb7d839" />
 <br>
 Account bob locked in AD
+  
 <br>
 
 
 <img width="708" height="622.5" alt="image" src="https://github.com/user-attachments/assets/7ad12d74-6204-417f-ba63-513a905bd579" />
 <br>
 Account locked event 4740 in DC1
+  
 <br>
 
 
 <img width="1431" height="307" alt="image" src="https://github.com/user-attachments/assets/05a878c0-c23a-45e1-ac6b-85a8a7528bf6" />
 <br>
 NAT port forward rule in pfSense firewall
+  
 <br>
 
 
 <img width="1625" height="346" alt="image" src="https://github.com/user-attachments/assets/282f2493-e6d6-45d1-a19e-d4f64304f129" />
 <br>
 Custom correlation rule 100100 in Wazuh manager
+  
 <br>
 
 
