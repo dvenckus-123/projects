@@ -2,6 +2,8 @@
 
 **Goal:** run a real brute-force attempt against the domain account `bob` from Kali, then investigate it the way an analyst would: alert, pivot, timeline, conclusion.
 
+**Note:** The attack path is Kali > pfSense WAN > port forward > PC1. Full details in [section 14](https://github.com/dvenckus-123/projects/blob/main/siem-detection-lab/docs/build-log.md#14-kali-linux-attacker-machine)
+
 ### Setup
 
 Wordlist: the first 100 passwords from the RockYou breach list, which ships with Kali.
