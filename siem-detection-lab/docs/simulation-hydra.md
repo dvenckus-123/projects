@@ -69,7 +69,7 @@ The first Suricata alert shows the incoming flood of connections attempts (indic
 
 **"Possible brute-force attack: 5 failed Windows logons from the same source IP within 60 seconds"**
 * **Fired once**
-* Custom correlation rule built in build log section 12.
+* Custom correlation rule built in [section 12](https://github.com/dvenckus-123/projects/blob/main/siem-detection-lab/docs/build-log.md#12-log-correlation-in-wazuh-brute-force-detection-rule).
 * Threshold metrics: Fires when ID 4625 is logged 5 times within 60 seconds (4× rule 60122 + the 5th triggering rule 100100)
 * Wazuh Severity level: 10
 * Rule ID 100100
