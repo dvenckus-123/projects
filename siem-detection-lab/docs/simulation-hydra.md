@@ -94,7 +94,7 @@ The first Suricata alert shows the incoming flood of connections attempts (indic
 Using alert artifacts to query the logs for what else happened before, during and after.
 <br>
 * **Pivot on source IP:** 5 login attempts on account `bob` @ 15:28 - 15:29. No other hosts/accounts were touched by offending IP `172.16.10.10`. Single account being hit suggests a brute force. 
-* **Pivot on target account:** Focusing on victim account `bob`, the data suggests there were:
+* **Pivot on target account `bob`:** The data suggests there were:
   * No login attempts (4625) from other IP addresses.
   * No successful logins (4624).
 * **Pivot on destination host:** Focusing on machine PC1, the data suggests:
