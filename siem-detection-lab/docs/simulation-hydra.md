@@ -24,17 +24,13 @@ hydra -l `bob` -P /home/kali/password_list_100.txt rdp://172.16.10.2/lab.local
 
 ### Investigation
 
-Alert > pivot > timeline > conclusion.
-* commonly used way to structure a SOC investigation, taking you from a raw detection to a defensible incident report.
-* it helps to prove whether the attack succeeded, find every affected asset, evaluate how well your detections performed.
-
-<br>
-
 #### 1. Alert (The Trigger)
 
 Documenting the initial detection and baseline facts.
 
-60 Alerts fired in Wazuh SIEM on November 26 between 15:28 and 15:31, with all 5 logon failures within about 2.3 seconds. Alert metadata:
+60 Alerts fired in Wazuh SIEM on November 26 between 15:28 and 15:31, with all 5 logon failures within about 2.3 seconds. 
+
+Alert metadata:
 
 <br>
 
