@@ -8,7 +8,7 @@ This project demonstrates configuration, threat simulation and detection of diff
 - **pfSense**: Perimeter firewall (Layer 3-4).
 - **Suricata:** IDS (Layer 3–7).
 - **Wazuh Server**: SIEM for log collection, correlation & File Integrity Monitoring (FIM).
-- **VirusTotal**: Alert enrichment via API.
+- **VirusTotal**: Enriches alerts inside Wazuh via VirusTotal API.
 - **Windows Server**: Domain Controller for Active Directory, DNS & Group Policy.
 - **Windows 11 endpoint**: Domain joined workstation as the victim machine. 
 - **Kali Linux**: Attack machine used to simulate threats.
@@ -37,7 +37,7 @@ To effectively monitor and analyse security events, the detection lab uses a cen
 | **Endpoint Activity** | Windows Event Logs & Sysmon | Wazuh Agent (Lightweight agent, port 1514) | Wazuh SIEM  |
 | **Network Activity** | pfSense Firewall Logs | Remote Logging Protocol (Syslog streaming over the network, port 514) | Wazuh SIEM  |
 | **Intrusion Detection** | Suricata Logs (Hosted on pfSense) | Remote Logging Protocol (Forwarded alongside pfSense system logs, port 514) | Wazuh SIEM  |
-| **Threat Intelligence Enrichment** | File hashes & IOCs from Wazuh alerts (FIM / Sysmon) | Wazuh Integrator Daemon (`wazuh-integratord` via HTTPS REST API) | VirusTotal API (Enriches alerts inside Wazuh SIEM) |
+| **Threat Intelligence Enrichment** | File hashes & IOCs from Wazuh alerts (FIM / Sysmon) | Wazuh Integrator Daemon (`wazuh-integratord` via HTTPS REST API) | Wazuh SIEM |
 
 
 
