@@ -82,7 +82,7 @@ The first Suricata alert shows the incoming flood of connections attempts (indic
 
 **Initial indicators**
 * **Source IP:** `172.16.10.10` (Kali's IP)
-* **Destination host:** PC1.lab.local, 192.168.10.20 (Windows 11 endpoint)  
+* **Destination host:** PC1.lab.local, `192.168.10.20` (Windows 11 endpoint)  
 * **Targeted username(s):** `bob`  
 * **Protocol/port:** RDP/3389  
 
