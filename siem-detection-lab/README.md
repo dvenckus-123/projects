@@ -14,8 +14,8 @@ This project demonstrates configuration, threat simulation and detection of diff
 - **Kali Linux**: Attack machine used to simulate threats.
 - **VirtualBox**: Virtual infrastructure.
 
-<img width="1110" height="547" alt="Untitled Diagram-Page-2 drawio" src="https://github.com/user-attachments/assets/b0a05b3a-fe6e-4ab3-86a7-3878c8db300a" />
 
+<img width="1110" height="608" alt="Untitled Diagram-Page-2 drawio (1)" src="https://github.com/user-attachments/assets/5e53ea63-956d-44a9-9e15-53527343d2b9" />
 
 
 ## Telemetry Data Flow Matrix
