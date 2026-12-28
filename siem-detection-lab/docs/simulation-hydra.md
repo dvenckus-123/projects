@@ -184,14 +184,16 @@ Wazuh dashboard screenshot #1
 <img width="2522" height="826" alt="image" src="https://github.com/user-attachments/assets/be70be8b-4bc8-4b72-8433-92de4a892178" />
 <br>
 Wazuh dashboard screenshot #2
-  
+
+   
 <br>
 
 
 <img width="2518" height="829" alt="image" src="https://github.com/user-attachments/assets/eaf1e502-b35d-48b1-8b14-3680aaba3ad9" />
 <br>
 Wazuh dashboard screenshot #3
-  
+
+   
 <br>
 
 
