@@ -32,6 +32,16 @@ To effectively monitor and analyse security events, the detection lab uses a cen
 
 
 
+| **Telemetry Type** | **Data Generation (The Sources)** | **Collection & Shipping (The Transport)** | **Ingestion & Analysis (The Destination)** |
+| :--- | :--- | :--- | :--- |
+| **Endpoint Activity** | Windows Event Logs & Sysmon | Wazuh Agent (Lightweight agent, port 1514) | Wazuh SIEM (Central location) |
+| **Network Activity** | pfSense Firewall Logs | Remote Logging Protocol (Syslog streaming over the network, port 514) | Wazuh SIEM (Central location) |
+| **Intrusion Detection** | Suricata Logs (Hosted on pfSense) | Remote Logging Protocol (Forwarded alongside pfSense system logs, port 514) | Wazuh SIEM (Central location) |
+| **Threat Intelligence Enrichment** | File hashes & IOCs from Wazuh alerts (FIM / Sysmon) | Wazuh Integrator Daemon (`wazuh-integratord` via HTTPS REST API) | VirusTotal API (Enriches alerts inside Wazuh SIEM) |
+
+
+
+
 ## Build Log
 Step-by-step setup for every component, in build order, referencing the official documentation throughout. <br> <br>
 See [Build Log](docs/build-log.md) for the full walkthrough.
