@@ -15,8 +15,6 @@ This project demonstrates configuration, threat simulation and detection of diff
 - **VirtualBox**: Virtual infrastructure.
 
 
-<img width="1110" height="608" alt="Untitled Diagram-Page-2 drawio (1)" src="https://github.com/user-attachments/assets/5e53ea63-956d-44a9-9e15-53527343d2b9" />
-
 <img width="1110" height="599" alt="Untitled Diagram-Page-2 drawio (2)" src="https://github.com/user-attachments/assets/75ed4741-7741-437c-a6d0-c7aae31d4748" />
 
 
