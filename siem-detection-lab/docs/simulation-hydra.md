@@ -18,7 +18,7 @@ hydra -l `bob` -P /home/kali/password_list_100.txt rdp://172.16.10.2/lab.local
 
 <img width="1372" height="792" alt="image" src="https://github.com/user-attachments/assets/75179b34-dbc7-47b5-8151-85ded7f626e5" />
 
-> **Note on Hydra's output:** Hydra reported connection errors and `0 valid password found`, and its RDP module is marked experimental, so at first glance it looks like the attack never landed. But Windows logged 5 real failed logon events in that same window, and `bob`'s account ended up locked. The lockout only happens after real authentication attempts reach the domain controller, so the attempts were genuinely processed by Windows even though Hydra's own client-side view didn't reflect it cleanly.
+**Note on Hydra's output:** Hydra reported connection errors and it looks like the attack never landed. But Windows logged 5 real failed logon events in that same window, and `bob`'s account ended up locked. The lockout only happens after real authentication attempts reach the domain controller, so the attempts were genuinely processed by Windows even though Hydra's own client side view didn't reflect it cleanly.
 
 ---
 
