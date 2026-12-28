@@ -162,7 +162,7 @@ If this wasn't a simulation by the red team:
 * **Long-term:**
   * Implement a VPN on pfSense such as WireGuard so the public internet can no longer see or reach the 3389 port at all. With WireGuard a connection is rejected immediately unless the device has a valid private key. Bots cannot even attempt a Windows username/password guess.
   * Onboard DC1 to Wazuh to see 4740 lockout alerts.
-  * Tune Suricata SID 2001330 rule to reduce noise. 54 alerts logged for a 3 second brute-force is way too many. 
+  * Tune Suricata SID 2001330 rule to reduce noise. 54 alerts logged for a 3 second brute-force is too many. 
   * Add a correlation rule linking Suricata scan alert SID 2001972 and 4625 events from the same source IP. Increase severity of that rule.
 
 
