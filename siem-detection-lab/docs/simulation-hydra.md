@@ -180,7 +180,9 @@ If this wasn't a simulation by the red team:
 <br>
 
 <img width="2522" height="826" alt="image" src="https://github.com/user-attachments/assets/be70be8b-4bc8-4b72-8433-92de4a892178" />
-*Wazuh dashboard screenshot #1*
+<br>
+
+*Wazuh dashboard screenshot #2*
 
 <br>
 
