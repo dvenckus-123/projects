@@ -26,7 +26,8 @@ hydra -l `bob` -P /home/kali/password_list_100.txt rdp://172.16.10.2/lab.local
 
 #### 1. Alert (The Trigger)
 
-* Documenting the initial detection and baseline facts.
+Documenting the initial detection and baseline facts.
+
 * 60 Alerts fired in Wazuh SIEM on November 26 between 15:28 and 15:31, with all 5 logon failures within about 2.3 seconds. 
 
 Alert metadata:
