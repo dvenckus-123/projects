@@ -73,12 +73,10 @@ See [Simulation: Hydra Brute Force](docs/simulation-hydra.md) for more details.
 ## Simulation #2: Malware Infection
 See [Simulation: Malware Infection](docs/simulation-malware.md) for more details. 
 
-**Summary**:
-- EICAR file
-- testmyids?
-- Automated hash lookups and enrichment via threat intelligence feeds are standard SOC analyst workflows for triaging suspicious file drops.
-- Wazuh deletes files automatically that are flagged malicious by VirusTotal. Automated defence chain.
-- alert, pivot, timeline, and conclusion (include mitre tactic and techniques somewhere here)
+**Overview**:
+- Full investigation of security incident (Alert → pivot → timeline → conclusion)
+- A user ran a fake Chrome installer on `PC1`, which downloaded a decoy installer and malware from the attacker.
+- MITRE ATT&CK mapping.
 
 
 <br>
